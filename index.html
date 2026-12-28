@@ -11,13 +11,21 @@
     <!-- Open Graph / social previews -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Prince Dagogo Ekine | Full-Stack Developer">
-    <meta property="og:description" content="Web platforms, mobile apps and AI-powered tools. See recent projects including GNmail, Disbux, Kyventis Tech and Dago.">
+    <meta property="og:description" content="Web platforms, mobile apps and AI-powered tools. Explore featured work including AgentGuard, HotelPro, StockBit Pro, Disbux, Ophixe and more.">
     <meta property="og:url" content="https://princeekine.github.io/portfolio/">
-    <meta property="og:image" content="https://princeekine.github.io/portfolio/images/kyventis.png">
+    <meta property="og:image" content="https://princeekine.github.io/portfolio/images/projects/stockbit-pro.png">
+    <meta property="og:image:width" content="1440">
+    <meta property="og:image:height" content="900">
+    <meta property="og:image:alt" content="StockBit Pro inventory and point-of-sale landing page">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Prince Dagogo Ekine | Full-Stack Developer">
+    <meta name="twitter:description" content="Web platforms, mobile apps and AI-powered tools. Explore featured work including AgentGuard, HotelPro, StockBit Pro, Disbux, Ophixe and more.">
+    <meta name="twitter:image" content="https://princeekine.github.io/portfolio/images/projects/stockbit-pro.png">
 
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -25,20 +33,6 @@
     <!-- Styles -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/particles.css">
-    <link rel="stylesheet" href="css/scene3d.css">
-
-    <!-- Three.js, self-hosted (js/vendor/three) instead of a CDN -- an
-         external CDN being slow, blocked, or down for a visitor's network
-         would otherwise silently break the whole 3D scene. -->
-    <script type="importmap">
-    {
-        "imports": {
-            "three": "./js/vendor/three/build/three.module.js",
-            "three/addons/": "./js/vendor/three/examples/jsm/"
-        }
-    }
-    </script>
 
     <link rel="shortcut icon" href="images/a prince watermark.png" type="image/x-icon">
 
@@ -61,43 +55,39 @@
 </head>
 
 <body>
+<script>document.documentElement.classList.add("js");</script>
 
-<!-- LOADING SCREEN -->
-<div id="loading-screen" class="loading-screen">
-    <div class="loading-content">
-        <div class="loading-logo">PE</div>
-        <div class="loading-bar">
-            <div class="loading-progress"></div>
-        </div>
-        <p class="loading-text">Loading Portfolio...</p>
-    </div>
-</div>
+<a class="skip-link" href="#main">Skip to content</a>
 
 <!-- SCROLL PROGRESS -->
-<div id="scroll-progress" class="scroll-progress"></div>
-
-<!-- PARTICLES BACKGROUND -->
-<canvas id="particles" aria-hidden="true"></canvas>
+<div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
 
 <!-- NAVBAR -->
-<header class="navbar glass-nav">
-    <div class="logo">PE</div>
+<header class="navbar" id="navbar">
+    <a href="#hero" class="brand" aria-label="Prince Dagogo Ekine, back to top">
+        <span class="brand-mark" aria-hidden="true">PE</span>
+        <span class="brand-text">
+            <strong>Prince Ekine</strong>
+            <span>Full-Stack Developer</span>
+        </span>
+    </a>
 
-    <nav aria-label="Main">
-        <ul class="nav-links">
-            <li><a href="#about" class="fade-link">About</a></li>
-            <li><a href="#experience" class="fade-link">Experience</a></li>
-            <li><a href="#skills" class="fade-link">Skills</a></li>
-            <li><a href="#projects" class="fade-link">Projects</a></li>
-            <li><a href="#contact" class="fade-link">Contact</a></li>
+    <nav class="primary-nav" aria-label="Main">
+        <ul class="nav-links" id="primary-menu">
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
         </ul>
     </nav>
 
     <div class="nav-controls">
-        <button id="theme-toggle" class="theme-btn" aria-label="Toggle light and dark theme">
-            <i class="fa-solid fa-moon"></i>
+        <a href="#contact" class="nav-cta">Let's talk <span aria-hidden="true">↗</span></a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle light and dark theme">
+            <i class="fa-solid fa-moon" aria-hidden="true"></i>
         </button>
-        <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">
+        <button id="hamburger" class="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-menu">
             <span></span>
             <span></span>
             <span></span>
@@ -105,108 +95,532 @@
     </div>
 </header>
 
+<main id="main">
+
 <!-- HERO -->
 <section class="hero" id="hero">
-    <div class="hero-content fade-up">
-        <h1 class="hero-title">
-            <span class="hero-3d">Prince Dagogo Ekine</span>
-        </h1>
+    <div class="hero-grid">
+        <div class="hero-copy">
+            <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Prince Dagogo Ekine &mdash; Full-Stack Developer</p>
 
-        <h2 class="hero-subtitle">
-            <span id="typewriter"></span>
-        </h2>
+            <h1 class="hero-title">I design, build &amp; <em>ship</em> digital products.</h1>
 
-        <span class="availability-badge">
-            <span class="status-dot"></span>
-            Available for freelance &amp; full-time roles
-        </span>
+            <p class="hero-lede">
+                I'm Prince, a Full-Stack Developer based in Nigeria. I take products from data model and API through to the interface &mdash; building web platforms, mobile apps and AI-powered tools, then shipping them to the web and Google Play.
+            </p>
 
-        <p class="hero-text">
-            I build web platforms, mobile apps and AI-powered tools end to end, from the database and API to the interface people use.
-            Recent work spans an encrypted multi-account mail client, a fintech mobile wallet, business platforms with booking and admin portals, and a privacy-first browser.
-        </p>
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-primary">Explore featured work <span class="btn-arrow" aria-hidden="true">↓</span></a>
+                <a href="#contact" class="btn btn-secondary">Contact me <span class="btn-arrow" aria-hidden="true">→</span></a>
+            </div>
 
-        <div class="hero-buttons">
-            <a href="#projects" class="btn-primary">View Projects</a>
-            <a href="resume.pdf" class="btn-secondary" download>Download Resume</a>
+            <div class="hero-proof">
+                <span class="availability-badge"><span class="status-dot" aria-hidden="true"></span> Available for freelance &amp; full-time roles</span>
+                <a href="mailto:princedagogoekine@gmail.com" class="text-link">princedagogoekine@gmail.com</a>
+            </div>
+
+            <div class="hero-socials">
+                <a href="https://github.com/PrinceEkine" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+                <a href="https://www.linkedin.com/in/prince-dagogo-ekine-93b2993a3" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                <a href="mailto:princedagogoekine@gmail.com" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+                <a href="resume.pdf" class="hero-resume" download><i class="fa-solid fa-file-arrow-down" aria-hidden="true"></i> Résumé</a>
+            </div>
         </div>
 
-        <div class="hero-socials">
-            <a href="https://github.com/PrinceEkine" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/prince-dagogo-ekine-93b2993a3" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-            <a href="mailto:princedagogoekine@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        <div class="hero-visual" aria-label="Preview of selected shipped projects">
+            <div class="hero-stage">
+                <a class="hero-frame hero-frame--main browser-frame" href="#project-stockbit-pro" aria-label="Jump to the StockBit Pro project">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">stockbitpro.netlify.app</span>
+                        <span class="browser-open" aria-hidden="true">↓</span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/stockbit-pro.png" alt="StockBit Pro landing page with inventory and sales dashboard preview" width="1440" height="900" fetchpriority="high" decoding="async">
+                    </span>
+                </a>
+
+                <a class="hero-frame hero-frame--side browser-frame" href="#project-crixnook-hotel" aria-label="Jump to the CrixNook Hotel project">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">crixnookhotel.vercel.app</span>
+                        <span class="browser-open" aria-hidden="true">↓</span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/crixnook-hotel.png" alt="Crix Nook Hotel homepage with reservation search form and hotel exterior" width="1440" height="900" decoding="async">
+                    </span>
+                </a>
+
+                <div class="hero-note" aria-hidden="true">
+                    <span class="hero-note-label">Selected work</span>
+                    <strong>8 products</strong>
+                    <span>Web, mobile &amp; AI</span>
+                </div>
+            </div>
         </div>
     </div>
 
+    <div class="hero-scroll">
+        <a href="#projects">Scroll to selected work <span aria-hidden="true">↓</span></a>
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section section-projects fade-section">
+    <div class="section-head section-head--split">
+        <div class="section-heading">
+            <p class="section-label"><span>01</span> Selected work</p>
+            <h2 class="section-title">Products built, <em>shipped</em> and live.</h2>
+        </div>
+        <div class="section-aside">
+            <p class="section-text">Eight recent builds, captured from their live sites. Seven are live today; AgentGuard is in active development. Filter by category or open a product to try it yourself.</p>
+        </div>
+    </div>
+
+    <div class="project-filters" role="group" aria-label="Filter projects by category">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All <span>08</span></button>
+        <button class="filter-btn" type="button" data-filter="saas" aria-pressed="false">SaaS &amp; Dashboards <span>02</span></button>
+        <button class="filter-btn" type="button" data-filter="business" aria-pressed="false">Business &amp; Enterprise <span>01</span></button>
+        <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">Web Applications <span>03</span></button>
+        <button class="filter-btn" type="button" data-filter="mobile" aria-pressed="false">Mobile Applications <span>02</span></button>
+    </div>
+
+    <div class="projects-grid project-showcase" id="local-projects">
+
+        <!-- 01 / AgentGuard -->
+        <article class="project-card project-card--spotlight" id="project-agentguard" data-category="saas">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">01</span>
+                    <span class="project-category">SaaS &amp; Dashboards</span>
+                    <span class="project-status dev">Under Development</span>
+                </div>
+                <p class="project-domain">AI Security &amp; Monitoring</p>
+                <h3>AgentGuard</h3>
+                <p class="project-desc">An AI-agent security and monitoring platform designed to sit between autonomous agents and their tools, with deterministic policy enforcement, human approvals and audit trails. Currently under active development &mdash; not yet production-ready pending independent security validation.</p>
+                <ul class="project-highlights">
+                    <li>MCP security gateway and policy engine (in development)</li>
+                    <li>Session-level sequence rules and approval workflows (in development)</li>
+                    <li>Hash-chained audit ledger and security-event explorer (in development)</li>
+                    <li>Agent risk, anomaly and threat-intelligence views (in development)</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Fastify</span>
+                    <span class="tech-tag">Prisma</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://agentguard-dashboard-two.vercel.app/" class="btn-live" target="_blank" rel="noopener">View live page <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://agentguard-dashboard-two.vercel.app/" target="_blank" rel="noopener" aria-label="Open the AgentGuard live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">agentguard-dashboard-two.vercel.app</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/agentguard.png" alt="AgentGuard landing page showing a live agent tool-call decision preview" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+        <!-- 02 / HotelPro -->
+        <article class="project-card project-card--feature project-card--reverse" id="project-hotelpro" data-category="business">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">02</span>
+                    <span class="project-category">Business &amp; Enterprise</span>
+                    <span class="project-status live">Live</span>
+                </div>
+                <p class="project-domain">Hospitality Management Platform</p>
+                <h3>HotelPro</h3>
+                <p class="project-desc">A hotel management and booking platform for West African hotels &mdash; live room board, bookings and check-in/check-out, rooms and rates, staff, analytics and marketing tools, plus an offline Windows desktop app, LAN Lounge POS and Paystack-backed payments.</p>
+                <ul class="project-highlights">
+                    <li>Live room board, bookings and check-in/check-out</li>
+                    <li>Offline Windows desktop app with LAN Lounge POS</li>
+                    <li>License and subscription management with Paystack payments</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">Python</span>
+                    <span class="tech-tag">Flask</span>
+                    <span class="tech-tag">SQLAlchemy</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Paystack</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://hotelpro-five.vercel.app/welcome" class="btn-live" target="_blank" rel="noopener">Visit live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://hotelpro-five.vercel.app/welcome" target="_blank" rel="noopener" aria-label="Open the HotelPro live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">hotelpro-five.vercel.app/welcome</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/hotelpro.png" alt="HotelPro OS landing page with hotel management headline and account signup form" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+        <!-- 03 / StockBit Pro -->
+        <article class="project-card project-card--feature" id="project-stockbit-pro" data-category="saas">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">03</span>
+                    <span class="project-category">SaaS &amp; Dashboards</span>
+                    <span class="project-status live">Live</span>
+                </div>
+                <p class="project-domain">Inventory &amp; POS Platform</p>
+                <h3>StockBit Pro</h3>
+                <p class="project-desc">An inventory management and point-of-sale platform for Nigerian retailers, covering stock, sales, customers, suppliers, staff, purchase orders, returns, stocktakes, reports, barcode scanning and printable shelf labels, with AI-assisted insights and Paystack subscriptions.</p>
+                <ul class="project-highlights">
+                    <li>Inventory, sales and point-of-sale workflows</li>
+                    <li>Customers, suppliers, purchase orders, returns and stocktakes</li>
+                    <li>Barcode scanning and printable Code 128 shelf labels</li>
+                    <li>Reports, analytics, AI assistant and stock insights</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">Supabase</span>
+                    <span class="tech-tag">Tailwind CSS</span>
+                    <span class="tech-tag">Recharts</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://stockbitpro.netlify.app/" class="btn-live" target="_blank" rel="noopener">Visit live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://stockbitpro.netlify.app/" target="_blank" rel="noopener" aria-label="Open the StockBit Pro live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">stockbitpro.netlify.app</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/stockbit-pro.png" alt="StockBit Pro landing page with inventory and sales dashboard preview" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+        <!-- 04 / Disbux -->
+        <article class="project-card project-card--half" id="project-disbux" data-category="mobile">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">04</span>
+                    <span class="project-category">Mobile Applications</span>
+                    <span class="project-status live">Live</span>
+                </div>
+                <p class="project-domain">Payments &amp; Rewards Platform</p>
+                <h3>Disbux</h3>
+                <p class="project-desc">A payments, rewards and giveaway platform for sending money to multiple recipients through redeemable payment codes instead of collecting bank details one by one. Includes a public web claim flow, admin portal, Android app and backend.</p>
+                <ul class="project-highlights">
+                    <li>Bulk payments through redeemable codes and claim links</li>
+                    <li>Android app plus public web claim flow</li>
+                    <li>Admin portal for users, wallets, giveaways, campaigns and KYC</li>
+                    <li>Payments processed through Monnify</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">React Native</span>
+                    <span class="tech-tag">Expo</span>
+                    <span class="tech-tag">Node.js</span>
+                    <span class="tech-tag">Express</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://disbux.com/" class="btn-live" target="_blank" rel="noopener">Visit live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a href="https://play.google.com/store/apps/details?id=com.disbux.app" class="btn-play" target="_blank" rel="noopener"><i class="fa-brands fa-google-play" aria-hidden="true"></i> Google Play</a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://disbux.com/" target="_blank" rel="noopener" aria-label="Open the Disbux live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">disbux.com</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/disbux.png" alt="Disbux landing page with the headline Multiple Payments Made Easy" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+        <!-- 05 / Ophixe -->
+        <article class="project-card project-card--half" id="project-ophixe" data-category="mobile">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">05</span>
+                    <span class="project-category">Mobile Applications</span>
+                    <span class="project-status live">Live</span>
+                </div>
+                <p class="project-domain">Workplace Community App</p>
+                <h3>Ophixe</h3>
+                <p class="project-desc">A private work hub for company staff, bringing announcements, team chat, voice and video calls, meetings, tasks and project boards, forms and approvals, events, media and wallet dues into one Android app. Supported by a public website.</p>
+                <ul class="project-highlights">
+                    <li>Company announcements, work chat and team groups</li>
+                    <li>Voice/video calls, meetings and screen sharing</li>
+                    <li>Tasks, projects, forms, approvals and staff reports</li>
+                    <li>Events calendar, files/media and wallet dues</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">React Native</span>
+                    <span class="tech-tag">Expo</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">Supabase</span>
+                    <span class="tech-tag">Agora</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://ophixe.com/" class="btn-live" target="_blank" rel="noopener">Visit live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                    <a href="https://play.google.com/store/apps/details?id=com.ophixe.app" class="btn-play" target="_blank" rel="noopener"><i class="fa-brands fa-google-play" aria-hidden="true"></i> Google Play</a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://ophixe.com/" target="_blank" rel="noopener" aria-label="Open the Ophixe live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">ophixe.com</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/ophixe.png" alt="Ophixe landing page with the headline Your company's work hub and a mobile app preview" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+        <!-- 06 / Athan's Beauty Hub -->
+        <article class="project-card project-card--feature project-card--reverse" id="project-athenas-beauty-hub" data-category="web">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">06</span>
+                    <span class="project-category">Web Applications</span>
+                    <span class="project-status live">Live</span>
+                </div>
+                <p class="project-domain">Dental &amp; Beauty Website</p>
+                <h3>Athan's Beauty Hub</h3>
+                <p class="project-desc">A dental and beauty care website covering braces, whitening, scaling, tooth gems and general dental care, with service detail pages, gallery, testimonials, FAQs, contact options and an appointment request flow that prepares a WhatsApp handoff.</p>
+                <ul class="project-highlights">
+                    <li>Five service areas with dedicated detail pages</li>
+                    <li>Three.js tooth scene and Framer Motion transitions</li>
+                    <li>Appointment request form with local reference and WhatsApp handoff</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">TypeScript</span>
+                    <span class="tech-tag">Vite</span>
+                    <span class="tech-tag">Tailwind CSS</span>
+                    <span class="tech-tag">Three.js</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://athansbeautyhub.vercel.app/" class="btn-live" target="_blank" rel="noopener">Visit live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://athansbeautyhub.vercel.app/" target="_blank" rel="noopener" aria-label="Open the Athan's Beauty Hub live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">athansbeautyhub.vercel.app</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/athenas-beauty-hub.png" alt="Athan's Beauty Hub homepage with dental and beauty care headline and a smiling client" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+        <!-- 07 / CrixNook Hotel -->
+        <article class="project-card project-card--half" id="project-crixnook-hotel" data-category="web">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">07</span>
+                    <span class="project-category">Web Applications</span>
+                    <span class="project-status live">Live</span>
+                </div>
+                <p class="project-domain">Hotel Website &amp; Booking Platform</p>
+                <h3>CrixNook Hotel</h3>
+                <p class="project-desc">A hotel website and booking platform for Crix Nook Hotel in Abakaliki, with rooms and rates, availability checks, reservations, gallery, events, blog, contact/location, an AI concierge and a login-gated admin desk for managing hotel content and reservations.</p>
+                <ul class="project-highlights">
+                    <li>Room listings and rates across Classic, Deluxe and Executive rooms</li>
+                    <li>Availability checks and booking flow</li>
+                    <li>Gallery, events listing, blog and contact/location</li>
+                    <li>AI concierge chat and login-gated admin desk</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">React</span>
+                    <span class="tech-tag">Vercel API Routes</span>
+                    <span class="tech-tag">Framer Motion</span>
+                    <span class="tech-tag">Lucide</span>
+                    <span class="tech-tag">AI Concierge</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://crixnookhotel.vercel.app/" class="btn-live" target="_blank" rel="noopener">Visit live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://crixnookhotel.vercel.app/" target="_blank" rel="noopener" aria-label="Open the CrixNook Hotel live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">crixnookhotel.vercel.app</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/crixnook-hotel.png" alt="Crix Nook Hotel homepage with reservation search form and hotel exterior" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+        <!-- 08 / OneRyder InMotion -->
+        <article class="project-card project-card--half" id="project-oneryder-inmotion" data-category="web">
+            <div class="project-info">
+                <div class="project-topline">
+                    <span class="project-index">08</span>
+                    <span class="project-category">Web Applications</span>
+                    <span class="project-status live">Live</span>
+                </div>
+                <p class="project-domain">E-Commerce &amp; Product Catalogue</p>
+                <h3>OneRyder InMotion</h3>
+                <p class="project-desc">A product and order website for INMOTION electric unicycles in Nigeria and Ghana, with a seven-wheel catalogue, comparisons, FAQs, a three-question Wheel Finder, USD/NGN/GHS price and delivery estimates, and an order form backed by Supabase with WhatsApp/email fallback.</p>
+                <ul class="project-highlights">
+                    <li>Seven-wheel INMOTION catalogue with comparisons</li>
+                    <li>Three-question Wheel Finder</li>
+                    <li>USD / NGN / GHS price and delivery estimator</li>
+                    <li>Order form via Supabase Edge Function with WhatsApp/email fallback</li>
+                </ul>
+                <div class="project-tech" aria-label="Technology stack">
+                    <span class="tech-tag">HTML</span>
+                    <span class="tech-tag">CSS</span>
+                    <span class="tech-tag">JavaScript</span>
+                    <span class="tech-tag">GSAP</span>
+                    <span class="tech-tag">Supabase</span>
+                </div>
+                <div class="project-links">
+                    <a href="https://oneryder-inmotion.vercel.app/" class="btn-live" target="_blank" rel="noopener">Visit live site <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+                </div>
+            </div>
+            <div class="project-media">
+                <a class="browser-frame" href="https://oneryder-inmotion.vercel.app/" target="_blank" rel="noopener" aria-label="Open the OneRyder InMotion live site">
+                    <span class="browser-bar">
+                        <span class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></span>
+                        <span class="browser-url">oneryder-inmotion.vercel.app</span>
+                        <span class="browser-open" aria-hidden="true"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </span>
+                    <span class="project-image">
+                        <img src="images/projects/oneryder-inmotion.png" alt="OneRyder InMotion homepage with the headline The commute, reduced to one wheel and an electric unicycle" width="1440" height="900" loading="lazy" decoding="async">
+                    </span>
+                </a>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="github-cta">
+        <div class="github-cta-text">
+            <p class="section-label"><span>GitHub</span> More work</p>
+            <h3>Older experiments, works in progress and open-source code live on GitHub.</h3>
+            <span id="github-followers" class="github-followers"></span>
+        </div>
+        <a href="https://github.com/PrinceEkine" target="_blank" rel="noopener" class="github-link">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
+            Explore github.com/PrinceEkine <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+    </div>
 </section>
 
 <!-- ABOUT -->
-<section id="about" class="section fade-section">
-    <h2 class="section-title">About Me</h2>
-    <p class="section-text">
-        I am Prince Dagogo Ekine, a Full-Stack Developer based in Nigeria. I take products from idea to production:
-        designing the data model, writing the backend and security rules, building the frontend, and shipping it to Vercel,
-        Netlify or the Play Store. I have built platforms for startups and businesses across fintech, media, engineering and
-        e-commerce, and I enjoy solving real-world problems with clean and efficient code.
-    </p>
+<section id="about" class="section section-about fade-section">
+    <div class="section-head">
+        <p class="section-label"><span>02</span> About</p>
+        <h2 class="section-title">Practical software, <em>built end to end.</em></h2>
+    </div>
+
+    <div class="about-grid">
+        <div class="about-copy">
+            <p class="about-lead">I am Prince Dagogo Ekine, a Full-Stack Developer based in Nigeria. I take products from idea to production: designing the data model, writing the backend and security rules, building the frontend, and shipping it to Vercel, Netlify or the Play Store.</p>
+            <p>I have built platforms for startups and businesses across fintech, hospitality, retail, healthcare and e-commerce. I enjoy building practical software that solves real problems, developing useful products, and turning ideas into working applications people can actually use &mdash; whether that is a booking flow, a point-of-sale system, a payments product or a safer way to run AI agents.</p>
+        </div>
+
+        <div class="about-services">
+            <h3 class="mini-heading">What I work on</h3>
+            <ol class="service-list">
+                <li>
+                    <span class="service-index">01</span>
+                    <div>
+                        <h4>Web Platforms</h4>
+                        <p>Dashboards, booking flows, admin portals and SaaS apps with React, TypeScript and Tailwind CSS.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="service-index">02</span>
+                    <div>
+                        <h4>Mobile Apps</h4>
+                        <p>Cross-platform apps with React Native and Expo, from auth and wallets to release builds.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="service-index">03</span>
+                    <div>
+                        <h4>Backend &amp; APIs</h4>
+                        <p>Node.js/Express, Fastify and Python/Flask APIs, Firebase and Supabase backends, security rules, email and payments.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="service-index">04</span>
+                    <div>
+                        <h4>AI Integration</h4>
+                        <p>AI-assisted features and concierge experiences built on large language model APIs such as Gemini, wired into real products.</p>
+                    </div>
+                </li>
+            </ol>
+        </div>
+    </div>
 
     <div class="stats-grid">
         <div class="stat-card">
-            <i class="fa-solid fa-calendar-days stat-icon"></i>
             <span class="stat-number" data-count="2" data-suffix="+">0</span>
             <span class="stat-label">Years of Experience</span>
         </div>
         <div class="stat-card">
-            <i class="fa-solid fa-diagram-project stat-icon"></i>
-            <span class="stat-number" data-count="11" data-suffix="+">0</span>
-            <span class="stat-label">Major Projects</span>
+            <span class="stat-number" data-count="8" data-suffix="">0</span>
+            <span class="stat-label">Featured Projects</span>
         </div>
         <div class="stat-card">
-            <i class="fa-solid fa-code stat-icon"></i>
             <span class="stat-number" data-count="20" data-suffix="+">0</span>
             <span class="stat-label">Technologies</span>
         </div>
         <div class="stat-card">
-            <i class="fa-brands fa-github stat-icon"></i>
             <span class="stat-number" id="stat-repos" data-count="0" data-suffix="+">0</span>
             <span class="stat-label">GitHub Repositories</span>
-        </div>
-    </div>
-
-    <div class="services">
-        <div class="service-card">
-            <i class="fa-solid fa-layer-group"></i>
-            <h3>Web Platforms</h3>
-            <p>Dashboards, booking flows, admin portals and SaaS apps with React, Next.js and TypeScript.</p>
-        </div>
-        <div class="service-card">
-            <i class="fa-solid fa-mobile-screen"></i>
-            <h3>Mobile Apps</h3>
-            <p>Cross-platform apps with React Native and Expo, from auth and wallets to release builds.</p>
-        </div>
-        <div class="service-card">
-            <i class="fa-solid fa-server"></i>
-            <h3>Backend &amp; APIs</h3>
-            <p>Express and Node APIs, Firebase and Supabase backends, security rules, email and payments.</p>
-        </div>
-        <div class="service-card">
-            <i class="fa-solid fa-robot"></i>
-            <h3>AI Integration</h3>
-            <p>AI-assisted features built on large language model APIs such as Gemini, wired into real products.</p>
         </div>
     </div>
 </section>
 
 <!-- EXPERIENCE -->
-<section id="experience" class="section fade-section">
-    <h2 class="section-title">Experience</h2>
+<section id="experience" class="section section-experience fade-section">
+    <div class="section-head">
+        <p class="section-label"><span>03</span> Experience</p>
+        <h2 class="section-title">Roles &amp; <em>responsibilities.</em></h2>
+    </div>
 
     <div class="timeline">
-        <div class="timeline-item">
+        <article class="timeline-item">
+            <div class="timeline-meta">
+                <span class="timeline-date">2024 &mdash; Present</span>
+            </div>
             <div class="timeline-content">
                 <h3>Full-Stack Developer</h3>
-                <span class="timeline-date">2024 - Present</span>
-                <p>Building scalable web applications, mobile apps and AI-powered platforms. Recent work includes GNmail (an encrypted multi-account mail client), the Disbux mobile wallet and the Dago privacy-first browser.</p>
+                <p>Building web applications, mobile apps and AI-powered platforms. Recent work includes AgentGuard (in development), HotelPro, StockBit Pro, Disbux, Ophixe and client websites across hospitality, retail and payments.</p>
                 <div class="tech-stack">
                     <span class="tech-badge">TypeScript</span>
                     <span class="tech-badge">React</span>
@@ -219,13 +633,15 @@
                     <span class="tech-badge">Python</span>
                 </div>
             </div>
-        </div>
+        </article>
 
-        <div class="timeline-item">
+        <article class="timeline-item">
+            <div class="timeline-meta">
+                <span class="timeline-date">2025 &mdash; Present</span>
+            </div>
             <div class="timeline-content">
                 <h3>Freelance Web Developer</h3>
-                <span class="timeline-date">2025 - Present</span>
-                <p>Designed and built websites and business platforms for clients including Kyventis Tech, Zafon International, Vicoka, Innovaro Global Services and OneRyder, covering booking flows, admin portals, contact pipelines and SEO.</p>
+                <p>Designed and built websites and business platforms for clients across hospitality, dental care, retail and e-commerce, including HotelPro, Athan's Beauty Hub, CrixNook Hotel and OneRyder InMotion &mdash; covering booking flows, product catalogues, admin portals and SEO.</p>
                 <div class="tech-stack">
                     <span class="tech-badge">Next.js</span>
                     <span class="tech-badge">Tailwind CSS</span>
@@ -234,12 +650,14 @@
                     <span class="tech-badge">Firebase</span>
                 </div>
             </div>
-        </div>
+        </article>
 
-        <div class="timeline-item">
+        <article class="timeline-item">
+            <div class="timeline-meta">
+                <span class="timeline-date">2024 &mdash; Present</span>
+            </div>
             <div class="timeline-content">
                 <h3>Backend Developer</h3>
-                <span class="timeline-date">2024 - present</span>
                 <p>Built robust backend systems and APIs for property management and service platforms. Implemented secure authentication and data processing solutions.</p>
                 <div class="tech-stack">
                     <span class="tech-badge">Java</span>
@@ -248,408 +666,212 @@
                     <span class="tech-badge">Docker</span>
                 </div>
             </div>
-        </div>
+        </article>
     </div>
 </section>
 
 <!-- SKILLS -->
-<section id="skills" class="section fade-section">
-    <h2 class="section-title">Skills</h2>
+<section id="skills" class="section section-skills fade-section">
+    <div class="section-head section-head--split">
+        <div class="section-heading">
+            <p class="section-label"><span>04</span> Skills</p>
+            <h2 class="section-title">The stack behind <em>the work.</em></h2>
+        </div>
+        <div class="section-aside">
+            <p class="section-text">Tools I use across shipped web platforms, mobile apps and backend systems &mdash; grouped by where they show up in the projects above.</p>
+        </div>
+    </div>
 
     <div class="skills-categories">
         <div class="skills-category">
-            <h3 class="skills-category-title"><i class="fa-solid fa-display"></i> Frontend</h3>
-            <div class="skills-container">
-                <div class="skill">
-                    <span>HTML</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
-                </div>
-                <div class="skill">
-                    <span>CSS</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                </div>
-                <div class="skill">
-                    <span>JavaScript</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                </div>
-                <div class="skill">
-                    <span>TypeScript</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                </div>
-                <div class="skill">
-                    <span>React</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                </div>
-                <div class="skill">
-                    <span>Next.js</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                </div>
-                <div class="skill">
-                    <span>Tailwind CSS</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                </div>
+            <div class="skills-category-head">
+                <span class="skill-number">01</span>
+                <h3 class="skills-category-title">Frontend &amp; UI</h3>
+            </div>
+            <p class="skills-category-text">Interfaces, components, dashboards and motion.</p>
+            <div class="skill-list">
+                <span class="skill-chip">React</span>
+                <span class="skill-chip">Next.js</span>
+                <span class="skill-chip">TypeScript</span>
+                <span class="skill-chip">JavaScript</span>
+                <span class="skill-chip">HTML</span>
+                <span class="skill-chip">CSS</span>
+                <span class="skill-chip">Tailwind CSS</span>
+                <span class="skill-chip">Vite</span>
+                <span class="skill-chip">Framer Motion</span>
+                <span class="skill-chip">GSAP</span>
+                <span class="skill-chip">Three.js</span>
             </div>
         </div>
 
         <div class="skills-category">
-            <h3 class="skills-category-title"><i class="fa-solid fa-server"></i> Backend</h3>
-            <div class="skills-container">
-                <div class="skill">
-                    <span>Java</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                </div>
-                <div class="skill">
-                    <span>Python</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                </div>
-                <div class="skill">
-                    <span>Node.js &amp; Express</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                </div>
-                <div class="skill">
-                    <span>Firebase &amp; Supabase</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                </div>
+            <div class="skills-category-head">
+                <span class="skill-number">02</span>
+                <h3 class="skills-category-title">Backend &amp; Data</h3>
+            </div>
+            <p class="skills-category-text">APIs, services, databases and data layers.</p>
+            <div class="skill-list">
+                <span class="skill-chip">Node.js</span>
+                <span class="skill-chip">Express</span>
+                <span class="skill-chip">Fastify</span>
+                <span class="skill-chip">Python</span>
+                <span class="skill-chip">Flask</span>
+                <span class="skill-chip">SQLAlchemy</span>
+                <span class="skill-chip">PostgreSQL</span>
+                <span class="skill-chip">Supabase</span>
+                <span class="skill-chip">Firebase</span>
+                <span class="skill-chip">Prisma</span>
+                <span class="skill-chip">Java</span>
+                <span class="skill-chip">Rust</span>
             </div>
         </div>
 
         <div class="skills-category">
-            <h3 class="skills-category-title"><i class="fa-solid fa-mobile-screen"></i> Mobile &amp; Desktop</h3>
-            <div class="skills-container">
-                <div class="skill">
-                    <span>React Native / Expo</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="75"></div></div>
-                </div>
-                <div class="skill">
-                    <span>Electron</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="65"></div></div>
-                </div>
+            <div class="skills-category-head">
+                <span class="skill-number">03</span>
+                <h3 class="skills-category-title">Mobile &amp; Realtime</h3>
+            </div>
+            <p class="skills-category-text">Cross-platform apps, routing and live communication.</p>
+            <div class="skill-list">
+                <span class="skill-chip">React Native</span>
+                <span class="skill-chip">Expo</span>
+                <span class="skill-chip">Expo Router</span>
+                <span class="skill-chip">Agora</span>
             </div>
         </div>
 
         <div class="skills-category">
-            <h3 class="skills-category-title"><i class="fa-solid fa-toolbox"></i> Tools</h3>
-            <div class="skills-container">
-                <div class="skill">
-                    <span>Git &amp; GitHub</span>
-                    <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                </div>
+            <div class="skills-category-head">
+                <span class="skill-number">04</span>
+                <h3 class="skills-category-title">Platforms &amp; Integrations</h3>
             </div>
-            <div class="tool-cloud">
-                <span>PostgreSQL</span><span>Firestore</span><span>Vite</span><span>Framer Motion</span>
-                <span>GSAP</span><span>Three.js</span><span>Gemini API</span><span>Resend</span>
-                <span>Zod</span><span>Cloudinary</span><span>Docker</span><span>Vercel</span><span>Netlify</span>
+            <p class="skills-category-text">Deployment, payments, messaging and AI.</p>
+            <div class="skill-list">
+                <span class="skill-chip">Vercel</span>
+                <span class="skill-chip">Netlify</span>
+                <span class="skill-chip">Google Play</span>
+                <span class="skill-chip">Paystack</span>
+                <span class="skill-chip">Monnify</span>
+                <span class="skill-chip">Resend</span>
+                <span class="skill-chip">Gemini API</span>
+                <span class="skill-chip">Git &amp; GitHub</span>
+                <span class="skill-chip">Docker</span>
             </div>
         </div>
     </div>
 </section>
 
-<!-- PROJECTS -->
-<section id="projects" class="section fade-section">
-    <h2 class="section-title">Projects</h2>
-    <p class="section-text">A selection of recent work. Some client codebases are private, so those cards link to the live product only.</p>
+<!-- CONTACT -->
+<section id="contact" class="section section-contact fade-section">
+    <div class="contact-grid">
+        <div class="contact-copy">
+            <p class="section-label"><span>05</span> Contact</p>
+            <h2 class="section-title">Have a product in mind? <em>Let's build it.</em></h2>
+            <p class="section-text contact-intro">Have a product, project or collaboration in mind? Send a message and I will get back to you.</p>
 
-    <div class="project-filters" role="group" aria-label="Filter projects">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="app">Web Apps</button>
-        <button class="filter-btn" data-filter="mobile">Mobile &amp; Desktop</button>
-        <button class="filter-btn" data-filter="site">Websites</button>
-    </div>
+            <div class="contact-details">
+                <a href="mailto:princedagogoekine@gmail.com">
+                    <span>Email</span>
+                    <strong>princedagogoekine@gmail.com</strong>
+                </a>
+                <a href="https://www.linkedin.com/in/prince-dagogo-ekine-93b2993a3" target="_blank" rel="noopener">
+                    <span>LinkedIn</span>
+                    <strong>Prince Dagogo Ekine</strong>
+                </a>
+                <a href="https://github.com/PrinceEkine" target="_blank" rel="noopener">
+                    <span>GitHub</span>
+                    <strong>github.com/PrinceEkine</strong>
+                </a>
+                <a href="resume.pdf" download>
+                    <span>Résumé</span>
+                    <strong>Download PDF</strong>
+                </a>
+            </div>
 
-    <div class="projects-grid" id="local-projects">
-
-        <article class="project-card hover-zoom" data-category="app">
-            <div class="project-image">
-                <img src="images/Gazneft groups.png" alt="GNmail webmail screenshot" loading="lazy">
-                <span class="project-status live">Live</span>
-            </div>
-            <h3>GNmail (Gazneftgroup Mail)</h3>
-            <p>A private mail platform that unifies Gmail, Outlook and custom IMAP inboxes into one encrypted, AI-assisted client, with an IMAP/SMTP proxy, a staff admin portal and an Android app in development.</p>
-            <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Express</span>
-                <span class="tech-tag">Firebase</span>
-                <span class="tech-tag">Gemini AI</span>
-            </div>
-            <div class="project-links">
-                <a href="https://gazneftgroup.netlify.app/" class="btn-live" target="_blank" rel="noopener">Live Demo</a>
-                <a href="https://github.com/PrinceEkine/Gazneftgroup" class="btn-code" target="_blank" rel="noopener">View Code</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="mobile">
-            <div class="project-image">
-                <img src="images/disbux.png" alt="Disbux website screenshot" loading="lazy">
-                <span class="project-status new">New</span>
-            </div>
-            <h3>Disbux</h3>
-            <p>A fintech mobile app for creating, disbursing and redeeming payment codes, with an in-app wallet, wallet-to-wallet transfers, receipts and NIN/BVN account verification.</p>
-            <div class="project-tech">
-                <span class="tech-tag">React Native</span>
-                <span class="tech-tag">Expo</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">REST APIs</span>
-            </div>
-            <div class="project-links">
-                <a href="https://disbux.com" class="btn-live" target="_blank" rel="noopener">Website</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="app">
-            <div class="project-image">
-                <img src="images/kyventis.png" alt="Kyventis Tech website screenshot" loading="lazy">
-                <span class="project-status live">Live</span>
-            </div>
-            <h3>Kyventis Tech</h3>
-            <p>Marketing site, client booking flow and internal staff and admin portals for a tech company, served by a single Express + Vite app with Firebase Auth, Firestore and transactional email.</p>
-            <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Express</span>
-                <span class="tech-tag">Firebase</span>
-                <span class="tech-tag">Resend</span>
-            </div>
-            <div class="project-links">
-                <a href="https://www.kyventistech.com" class="btn-live" target="_blank" rel="noopener">Live Demo</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="mobile">
-            <div class="project-image project-image--placeholder">
-                <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
-                <span class="project-status dev">Pre-alpha</span>
-            </div>
-            <h3>Dago Browser</h3>
-            <p>A privacy-first desktop browser with Tor routing and per-tab circuit isolation, built-in tracker blocking, PIN-locked history and camera-free screen sharing. An Android build is in progress.</p>
-            <div class="project-tech">
-                <span class="tech-tag">Electron</span>
-                <span class="tech-tag">Node.js</span>
-                <span class="tech-tag">Tor</span>
-                <span class="tech-tag">WebSockets</span>
-                <span class="tech-tag">Android</span>
-            </div>
-            <div class="project-links">
-                <a href="https://github.com/PrinceEkine/Dago" class="btn-code" target="_blank" rel="noopener">View Code</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="site">
-            <div class="project-image">
-                <img src="images/oneryder.png" alt="OneRyder INMOTION store screenshot" loading="lazy">
-                <span class="project-status live">Live</span>
-            </div>
-            <h3>OneRyder INMOTION</h3>
-            <p>A product catalogue and order site for INMOTION electric unicycles imported to Nigeria and Ghana, with an admin page for managing listings and orders.</p>
-            <div class="project-tech">
-                <span class="tech-tag">JavaScript</span>
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">Supabase</span>
-                <span class="tech-tag">GSAP</span>
-            </div>
-            <div class="project-links">
-                <a href="https://oneryder-inmotion.vercel.app" class="btn-live" target="_blank" rel="noopener">Live Demo</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="app">
-            <div class="project-image">
-                <img src="images/StockbitPro.png" alt="Stockbit-Pro screenshot" loading="lazy">
-                <span class="project-status live">Live</span>
-            </div>
-            <h3>Stockbit-Pro</h3>
-            <p>Inventory management and POS system for Nigerian businesses: real-time stock and sales tracking, staff management, stocktakes, supplier records and AI-powered retail insights. Installable as a PWA.</p>
-            <div class="project-tech">
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Supabase</span>
-                <span class="tech-tag">Tailwind CSS</span>
-            </div>
-            <div class="project-links">
-                <a href="https://stockbitpro.netlify.app" class="btn-live" target="_blank" rel="noopener">Live Demo</a>
-                <a href="https://github.com/PrinceEkine/stockbit-pro" class="btn-code" target="_blank" rel="noopener">View Code</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="site">
-            <div class="project-image project-image--placeholder">
-                <i class="fa-solid fa-industry" aria-hidden="true"></i>
-                <span class="project-status client">Client</span>
-            </div>
-            <h3>Zafon International</h3>
-            <p>Corporate website for an industrial engineering, fabrication and oilfield support company in Port Harcourt, with services, projects and a Firebase-backed contact pipeline.</p>
-            <div class="project-tech">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Vite</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Firebase</span>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="site">
-            <div class="project-image project-image--placeholder">
-                <i class="fa-solid fa-compass-drafting" aria-hidden="true"></i>
-                <span class="project-status client">Client</span>
-            </div>
-            <h3>Innovaro Global Services</h3>
-            <p>Marketing site for a multidisciplinary engineering studio, with team profiles, a services catalogue and validated contact and meeting-booking forms.</p>
-            <div class="project-tech">
-                <span class="tech-tag">Next.js</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Zod</span>
-            </div>
-            <div class="project-links">
-                <a href="https://github.com/PrinceEkine/innovaro-website-main" class="btn-code" target="_blank" rel="noopener">View Code</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="site">
-            <div class="project-image project-image--placeholder">
-                <i class="fa-solid fa-photo-film" aria-hidden="true"></i>
-                <span class="project-status client">Client</span>
-            </div>
-            <h3>Vicoka</h3>
-            <p>Website for a design, media and technology studio with offices in Nigeria and Türkiye, including a work showcase and a meeting-booking flow with email notifications.</p>
-            <div class="project-tech">
-                <span class="tech-tag">Next.js</span>
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">Tailwind CSS</span>
-                <span class="tech-tag">Resend</span>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="app">
-            <div class="project-image">
-                <img src="images/Bitnexus.png" alt="BitNexus screenshot" loading="lazy">
-                <span class="project-status dev">In Development</span>
-            </div>
-            <h3>BitNexus</h3>
-            <p>A premium Service Management Platform for professional home care on-demand, featuring customer booking, technician management, and operational dashboards.</p>
-            <div class="project-tech">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">React</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">APIs</span>
-            </div>
-            <div class="project-links">
-                <a href="https://github.com/PrinceEkine/BitNexus2" class="btn-code" target="_blank" rel="noopener">View Code</a>
-            </div>
-        </article>
-
-        <article class="project-card hover-zoom" data-category="app">
-            <div class="project-image">
-                <img src="images/AutoBit Rescue.png" alt="AutoBit Rescue screenshot" loading="lazy">
-                <span class="project-status dev">In Development</span>
-            </div>
-            <h3>AutoBit Rescue</h3>
-            <p>A car maintenance and emergency breakdown service platform featuring real-time service requests, an admin dispatch dashboard, and AI-powered assistance.</p>
-            <div class="project-tech">
-                <span class="tech-tag">TypeScript</span>
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">SQL</span>
-                <span class="tech-tag">API</span>
-            </div>
-            <div class="project-links">
-                <a href="https://github.com/PrinceEkine/AutoBit-Rescue" class="btn-code" target="_blank" rel="noopener">View Code</a>
-            </div>
-        </article>
-
-    </div>
-
-    <h3 class="section-subtitle">Latest on GitHub</h3>
-    <div id="github-projects" class="projects-grid"></div>
-
-    <div class="github-cta">
-        <i class="fa-brands fa-github github-cta-icon"></i>
-        <div class="github-cta-text">
-            <h3>Follow me on GitHub</h3>
-            <p>If you like my work and want to see what I'm building next, follow along on GitHub.</p>
-            <span id="github-followers" class="github-followers"></span>
+            <p class="contact-location"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Based in Nigeria</p>
         </div>
-        <a href="https://github.com/PrinceEkine" target="_blank" rel="noopener" class="btn-primary">Follow on GitHub</a>
+
+        <div class="contact-form-wrap">
+            <form id="contact-form" class="contact-form">
+                <div class="form-field">
+                    <label for="cf-name">Name</label>
+                    <input id="cf-name" type="text" name="name" placeholder="Your name" required autocomplete="name">
+                </div>
+                <div class="form-field">
+                    <label for="cf-email">Email</label>
+                    <input id="cf-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+                </div>
+                <div class="form-field">
+                    <label for="cf-message">Message</label>
+                    <textarea id="cf-message" name="message" placeholder="Tell me about the product or project..." rows="6" required autocomplete="off"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary contact-submit"><span class="btn-label">Send message</span> <span class="btn-arrow" aria-hidden="true">→</span></button>
+                <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </form>
+        </div>
     </div>
 </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+    <div class="footer-inner">
+        <div class="footer-brand">
+            <span class="brand-mark" aria-hidden="true">PE</span>
+            <div>
+                <strong>Prince Dagogo Ekine</strong>
+                <span>Full-Stack Developer &middot; Nigeria</span>
+            </div>
+        </div>
+        <p class="footer-copy">&copy; <span id="year"></span> Prince Dagogo Ekine. All rights reserved.</p>
+        <div class="contact-icons">
+            <a href="mailto:princedagogoekine@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope" aria-hidden="true"></i></a>
+            <a href="https://github.com/PrinceEkine" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github" aria-hidden="true"></i></a>
+            <a href="https://www.linkedin.com/in/prince-dagogo-ekine-93b2993a3" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+        </div>
+    </div>
+</footer>
 
 <!-- BACK TO TOP BUTTON -->
-<button id="back-to-top" class="back-to-top" aria-label="Back to top">
-    <i class="fas fa-arrow-up"></i>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="Back to top">
+    <i class="fas fa-arrow-up" aria-hidden="true"></i>
 </button>
 
-<!-- PERSISTENT 3D SCENE: full-bleed rigged/animated character + desk, with
-     a different camera framing + caption per section as you scroll -->
-<div id="scene3d-wrap" class="scene3d-wrap">
-    <canvas id="scene3d-canvas" aria-hidden="true"></canvas>
-    <div id="avatar-overlay" class="avatar-overlay"></div>
-</div>
-<div id="avatar-caption" class="avatar-caption"></div>
-
 <!-- AI CHATBOT -->
-<button id="chatbot-toggle" class="chatbot-toggle" aria-label="Open chat with Prince's AI assistant">
-    <i class="fa-solid fa-comment-dots"></i>
+<button id="chatbot-toggle" class="chatbot-toggle" type="button" aria-label="Open chat with Prince's AI assistant" aria-controls="chatbot-panel" aria-expanded="false">
+    <i class="fa-solid fa-comment-dots" aria-hidden="true"></i>
 </button>
 
 <div id="chatbot-panel" class="chatbot-panel">
     <div class="chatbot-header">
         <div class="chatbot-header-info">
-            <span class="chatbot-avatar"><i class="fa-solid fa-robot"></i></span>
+            <span class="chatbot-avatar" aria-hidden="true"><i class="fa-solid fa-robot"></i></span>
             <div>
                 <h3>Portfolio Assistant</h3>
                 <span class="chatbot-status">Ask me about Prince</span>
             </div>
         </div>
-        <button id="chatbot-close" class="chatbot-close" aria-label="Close chat">
-            <i class="fa-solid fa-xmark"></i>
+        <button id="chatbot-close" class="chatbot-close" type="button" aria-label="Close chat">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
         </button>
     </div>
 
     <div id="chatbot-messages" class="chatbot-messages"></div>
 
     <form id="chatbot-form" class="chatbot-input-row">
-        <input type="text" id="chatbot-input" placeholder="Ask about Prince's skills, projects..." autocomplete="off" maxlength="2000" required>
+        <input type="text" id="chatbot-input" placeholder="Ask about Prince's skills, projects..." aria-label="Message the portfolio assistant" autocomplete="off" maxlength="2000" required>
         <button type="submit" class="chatbot-send" aria-label="Send message">
-            <i class="fa-solid fa-paper-plane"></i>
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
         </button>
     </form>
 </div>
 
-<!-- CONTACT -->
-<section id="contact" class="section fade-section">
-    <h2 class="section-title">Contact Me</h2>
-    <p class="section-text contact-intro">Have a project in mind or a role to fill? Send a message and I will get back to you.</p>
-
-    <form id="contact-form" class="contact-form">
-      <label class="visually-hidden" for="cf-name">Your name</label>
-      <input id="cf-name" type="text" name="name" placeholder="Your Name" required autocomplete="name">
-      <label class="visually-hidden" for="cf-email">Your email</label>
-      <input id="cf-email" type="email" name="email" placeholder="Your Email" required autocomplete="email">
-      <label class="visually-hidden" for="cf-message">Your message</label>
-      <textarea id="cf-message" name="message" placeholder="Your Message" rows="5" required autocomplete="off"></textarea>
-      <button type="submit" class="btn-primary">Send Message</button>
-    </form>
-
-
-    <p id="form-status" role="status"></p>
-</section>
-
-<footer class="footer">
-<p>&copy; <span id="year"></span> Prince Dagogo Ekine. All rights reserved.</p>
-
-    <div class="contact-icons">
-      <a href="mailto:princedagogoekine@gmail.com" title="Email" aria-label="Email"><i class="fas fa-envelope"></i></a>
-      <a href="https://github.com/PrinceEkine" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fab fa-github"></i></a>
-      <a href="https://www.linkedin.com/in/prince-dagogo-ekine-93b2993a3" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
-    </div>
-
-</footer>
-
 <!-- Scripts -->
 <script src="js/config.js"></script>
 <script src="js/theme.js"></script>
-<script src="js/particles.js"></script>
 <script src="js/github.js"></script>
 <script src="js/main.js"></script>
-<script type="module" src="js/scene3d.js"></script>
 <script src="js/chatbot.js"></script>
 <script>
   document.getElementById("year").textContent = new Date().getFullYear();

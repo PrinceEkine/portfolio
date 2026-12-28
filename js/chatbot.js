@@ -98,6 +98,7 @@ function hideTyping() {
 
 function openChat() {
     chatbotPanel.classList.add("open");
+    chatbotToggle.setAttribute("aria-expanded", "true");
     chatbotInput.focus();
     if (conversation.length === 0) {
         appendMessage("bot", WELCOME_MESSAGE);
@@ -106,6 +107,7 @@ function openChat() {
 
 function closeChat() {
     chatbotPanel.classList.remove("open");
+    chatbotToggle.setAttribute("aria-expanded", "false");
 }
 
 chatbotToggle.addEventListener("click", () => {

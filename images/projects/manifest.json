@@ -1,0 +1,91 @@
+{
+  "description": "Real screenshots of the live featured projects. Regenerate with `npm run screenshots`.",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "aspectRatio": "16:10",
+  "generatedAt": "2026-12-27T23:39:28.954Z",
+  "projects": {
+    "agentguard": {
+      "name": "AgentGuard",
+      "sourceUrl": "https://agentguard-dashboard-two.vercel.app/",
+      "file": "images/projects/agentguard.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 49977,
+      "sha256": "518c03e2a5203b6f4e196763663767448d052aab814cb4d29da2e266568354f2",
+      "capturedAt": "2026-12-27T23:32:33.103Z"
+    },
+    "hotelpro": {
+      "name": "HotelPro",
+      "sourceUrl": "https://hotelpro-five.vercel.app/welcome",
+      "file": "images/projects/hotelpro.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 108594,
+      "sha256": "a7406a4b8ab0cb78b0d5c08548c6f8e5f927e0e8fd66b8813251340e320efbe4",
+      "capturedAt": "2026-12-27T23:32:43.105Z"
+    },
+    "stockbit-pro": {
+      "name": "StockBit Pro",
+      "sourceUrl": "https://stockbitpro.netlify.app/",
+      "file": "images/projects/stockbit-pro.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 103146,
+      "sha256": "30cc5244e0fe6141f54b6a3cdd2e276a82158c1879bdc0b7614d551d713475fd",
+      "capturedAt": "2026-12-27T23:32:55.444Z"
+    },
+    "disbux": {
+      "name": "Disbux",
+      "sourceUrl": "https://disbux.com/",
+      "file": "images/projects/disbux.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 247760,
+      "sha256": "36eeb7b98b6bb1ccb22a4132ce674851844e23b2f19fa0f0c051cd2ab0b4a8d0",
+      "capturedAt": "2026-12-27T23:33:07.826Z"
+    },
+    "ophixe": {
+      "name": "Ophixe",
+      "sourceUrl": "https://ophixe.com/",
+      "file": "images/projects/ophixe.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 98641,
+      "sha256": "8b69eccbed583e96cd0168fc8f5cf50ba0cbf552036dcd9587c2527660784403",
+      "capturedAt": "2026-12-27T23:33:51.259Z"
+    },
+    "athenas-beauty-hub": {
+      "name": "Athan's Beauty Hub",
+      "sourceUrl": "https://athansbeautyhub.vercel.app/",
+      "file": "images/projects/athenas-beauty-hub.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 233622,
+      "sha256": "7940a626b79e4ec9877d2266956d4ff712bac164fbe07a761e2f48d2b4436fce",
+      "capturedAt": "2026-12-27T23:35:03.502Z"
+    },
+    "crixnook-hotel": {
+      "name": "CrixNook Hotel",
+      "sourceUrl": "https://crixnookhotel.vercel.app/",
+      "file": "images/projects/crixnook-hotel.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 334308,
+      "sha256": "19154f63f9aa46d35bc5cd426569b637ba4514b93cf50f54a90f730206abbb54",
+      "capturedAt": "2026-12-27T23:39:28.650Z"
+    },
+    "oneryder-inmotion": {
+      "name": "OneRyder InMotion",
+      "sourceUrl": "https://oneryder-inmotion.vercel.app/",
+      "file": "images/projects/oneryder-inmotion.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 146645,
+      "sha256": "55e9a54920c3d02eba67b9095ac8c7aa94641fa03dc8d19d3e1b73785bdc47a6",
+      "capturedAt": "2026-12-27T23:38:12.480Z"
+    }
+  }
+}

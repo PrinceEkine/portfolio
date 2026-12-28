@@ -1,72 +1,79 @@
-/* Fade Up */
-.fade-up {
+/* ==========================================================================
+   Motion — restrained entrance, scroll reveals and hover helpers.
+   Content is visible without JavaScript; the `.js` class is added in <body>
+   and enables the initial hidden states used by IntersectionObserver.
+   ========================================================================== */
+
+.js .fade-section {
     opacity: 0;
-    transform: translateY(20px);
-    animation: fadeUp 1s forwards;
+    transform: translateY(26px);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
 }
 
-@keyframes fadeUp {
+.js .fade-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.js .reveal-item {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.65s var(--ease), transform 0.65s var(--ease);
+    transition-delay: calc(var(--stagger-index, 0) * 75ms);
+}
+
+.js .reveal-item.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Hero entrance */
+@keyframes riseIn {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-/* Fade Section on Scroll */
-.fade-section {
-    opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+@media (prefers-reduced-motion: no-preference) {
+    .js .hero-copy > * {
+        opacity: 0;
+        animation: riseIn 0.85s var(--ease) forwards;
+    }
+
+    .js .hero-copy > *:nth-child(1) { animation-delay: 0.06s; }
+    .js .hero-copy > *:nth-child(2) { animation-delay: 0.12s; }
+    .js .hero-copy > *:nth-child(3) { animation-delay: 0.2s; }
+    .js .hero-copy > *:nth-child(4) { animation-delay: 0.28s; }
+    .js .hero-copy > *:nth-child(5) { animation-delay: 0.34s; }
+    .js .hero-copy > *:nth-child(6) { animation-delay: 0.4s; }
+
+    .js .hero-visual {
+        opacity: 0;
+        animation: riseIn 0.95s 0.18s var(--ease) forwards;
+    }
 }
 
-.fade-section.visible {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Generic scroll-triggered reveal, used for cards/timeline/skills.
-   --stagger-index is set per-item in JS so items in the same group
-   reveal in sequence instead of all at once. */
-.reveal-item {
-    opacity: 0;
-    transform: translateY(28px);
-    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    transition-delay: calc(var(--stagger-index, 0) * 90ms);
-}
-
-.reveal-item.in-view {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* Success Pulse Animation */
+/* Success feedback for the contact form */
 @keyframes successPulse {
     0% { transform: scale(1); }
-    50% { transform: scale(1.05); }
+    50% { transform: scale(1.03); }
     100% { transform: scale(1); }
 }
 
-/* Hover Zoom */
-.hover-zoom {
-    transition: 0.3s ease;
-}
-
-.hover-zoom:hover {
-    transform: scale(1.05);
-}
-
-/* 3D Hero Text Reveal */
-.hero-3d {
-    animation: hero3D 1.5s ease forwards;
-}
-
-@keyframes hero3D {
-    0% {
-        opacity: 0;
-        transform: perspective(600px) rotateX(60deg);
-    }
-    100% {
-        opacity: 1;
-        transform: perspective(600px) rotateX(0deg);
+/* Reduced motion: keep everything readable and in place */
+@media (prefers-reduced-motion: reduce) {
+    .js .fade-section,
+    .js .reveal-item,
+    .js .hero-copy > *,
+    .js .hero-visual {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        animation: none !important;
     }
 }

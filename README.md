@@ -5,12 +5,9 @@ contact form, both served via Netlify Functions.
 
 ## Stack
 
-- Static HTML/CSS/JS (no build step for the frontend)
-- [Three.js](https://threejs.org) (loaded as native ES modules via the
-  `unpkg` CDN, see the import map in `index.html`) for the persistent 3D
-  scene behind the page — `js/scene3d.js` loads `images/avatar/typing.fbx`
-  (a rigged, animated character) and `images/avatar/desk-chair.obj` (a
-  static prop), and moves the camera to a different framing per section
+- Static HTML/CSS/JS (no build step for the frontend) with an editorial,
+  product-led design system (Manrope, Instrument Serif, JetBrains Mono),
+  light/dark theme toggle and real project screenshots in `images/projects/`
 - Netlify Functions (Node, `netlify/functions/`) for anything that needs a
   secret API key
 - [Qwen Plus](https://www.alibabacloud.com/help/en/model-studio/) (DashScope
@@ -78,9 +75,47 @@ To enable it:
 
 ## Features
 
+- **Product-led portfolio layout**: an editorial hero with real product
+  screenshots, varied full-width and paired project layouts, category
+  filters, and clear status badges (AgentGuard is marked **Under
+  Development**). It is responsive across desktop, laptop, tablet and mobile,
+  with a light/dark theme toggle and reduced-motion support.
+- **Curated project gallery**: eight featured projects in a manual order, each
+  with a real screenshot of its deployed site stored in `images/projects/`,
+  verified stack tags, and links to the live product (Google Play links only
+  for the two apps that are published there). Captures are generated with
+  Playwright against the live URLs (never mockups or placeholders); GitHub is
+  presented as an additional discovery destination rather than an
+  auto-populated card list.
 - **AI chatbot** (bottom-right widget): answers visitor questions about
   Prince's skills, experience, and projects using a portfolio-specific system
   prompt, backed by Qwen Plus. If a visitor shares an email in the chat, an
   automatic lead notification is emailed via Resend.
 - **Contact form**: submissions are sent server-side via Resend instead of
   the client-side EmailJS widget that was previously used.
+
+## Refreshing project screenshots
+
+The project-card images are real captures of the deployed projects, saved at
+1440x900 (16:10) in `images/projects/`. To recapture all eight from their live
+URLs:
+
+```bash
+npm install
+npm run screenshots
+```
+
+Or recapture selected projects:
+
+```bash
+npm run screenshots -- disbux ophixe
+```
+
+The script uses `playwright-core` with a locally installed Chrome, Edge or
+Chromium (set `CHROME_PATH` if it is not in a standard location), waits for
+network idle, fonts, images and scroll-triggered animations, rejects renders
+with missing images or failed assets, retries up to three attempts per
+project, optimises the
+PNG with `sharp`, and never substitutes placeholders. It also updates
+`images/projects/manifest.json` with each screenshot's source URL, dimensions,
+byte size, SHA-256 hash and capture time.

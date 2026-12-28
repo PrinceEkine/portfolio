@@ -4,9 +4,14 @@
   "private": true,
   "description": "Prince Dagogo Ekine's portfolio site with AI chatbot and Resend-powered contact form",
   "scripts": {
-    "dev": "netlify dev"
+    "dev": "netlify dev",
+    "screenshots": "node scripts/capture-screenshots.mjs"
   },
   "dependencies": {
     "resend": "^4.0.1"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "sharp": "^0.35.6"
   }
 }

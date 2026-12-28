@@ -12,61 +12,76 @@ ABOUT PRINCE:
 Prince Dagogo Ekine is a Full-Stack Developer based in Nigeria who builds web platforms,
 mobile apps, backend systems and AI-powered tools end to end, from the data model and API to
 the interface. He works with TypeScript, JavaScript, React, Next.js, React Native/Expo,
-Node.js/Express, Firebase, Supabase, Java and Python, and ships to Vercel, Netlify and the
-Play Store. He enjoys solving real-world problems with clean, efficient code.
+Node.js/Express, Firebase, Supabase, Python/Flask, Java and Rust, and ships to Vercel,
+Netlify and the Play Store. He enjoys solving real-world problems with clean, efficient code.
 He is available for freelance and full-time roles.
 
 EXPERIENCE:
-- Full-Stack Developer (2024 - Present): Building scalable web applications, mobile apps and
-  AI-powered platforms, including GNmail, the Disbux mobile wallet and the Dago browser.
-  Stack: TypeScript, React, Next.js, React Native, Node.js, Firebase, Supabase, Java, Python.
-- Freelance Web Developer (2025 - Present): Designed and built websites and business platforms
-  for clients including Kyventis Tech, Zafon International, Vicoka, Innovaro Global Services
-  and OneRyder, covering booking flows, admin portals, contact pipelines and SEO.
+- Full-Stack Developer (2024 - Present): Building web applications, mobile apps and
+  AI-powered platforms. Recent work includes AgentGuard (in development), HotelPro,
+  StockBit Pro, Disbux, Ophixe and client websites across hospitality, retail and payments.
+  Stack: TypeScript, React, Next.js, React Native, Node.js, Firebase, Supabase, Python, Java.
+- Freelance Web Developer (2025 - Present): Designed and built websites and business
+  platforms for clients across hospitality, dental care, retail and e-commerce, including
+  HotelPro, Athan's Beauty Hub, CrixNook Hotel and OneRyder InMotion, covering booking flows,
+  product catalogues, admin portals and SEO.
   Stack: Next.js, Tailwind CSS, Vercel, Resend, Firebase.
-- Backend Developer (2024 - Present): Built robust backend systems and APIs for property
-  management and service platforms. Implemented secure authentication and data processing
-  solutions. Stack: Java, Rust, PostgreSQL, Docker.
+- Backend Developer (2024 - Present): Built backend systems and APIs for property management
+  and service platforms, including secure authentication and data processing.
+  Stack: Java, Rust, PostgreSQL, Docker.
 
 SKILLS: TypeScript, JavaScript, React, Next.js, Tailwind CSS, HTML, CSS, Java, Python,
-Node.js/Express, Firebase, Supabase, PostgreSQL, React Native/Expo, Electron, Git/GitHub.
-Also: Vite, Framer Motion, GSAP, Three.js, Gemini API, Resend, Zod, Cloudinary, Docker,
-Vercel, Netlify.
+Node.js/Express, Flask, Firebase, Supabase, PostgreSQL, React Native/Expo, Electron,
+Git/GitHub. Also: Vite, Framer Motion, GSAP, Three.js, Gemini API, Resend, Zod, Cloudinary,
+Docker, Vercel, Netlify, Paystack.
 
-PROJECTS:
-- GNmail (Gazneftgroup Mail): A private mail platform that unifies Gmail, Outlook and custom
-  IMAP inboxes into one encrypted, AI-assisted client, with an IMAP/SMTP proxy, a staff admin
-  portal and an Android app in development. (React, TypeScript, Express, Firebase, Gemini AI)
-  Live: https://gazneftgroup.netlify.app - Code: https://github.com/PrinceEkine/Gazneftgroup
-- Disbux: A fintech mobile app for creating, disbursing and redeeming payment codes, with an
-  in-app wallet, wallet-to-wallet transfers, receipts and NIN/BVN verification.
-  (React Native, Expo, TypeScript) - Website: https://disbux.com
-- Kyventis Tech: Marketing site, client booking flow and staff/admin portals for a tech
-  company, on Express + Vite with Firebase Auth, Firestore and Resend email.
-  Live: https://www.kyventistech.com
-- Dago Browser: A privacy-first desktop browser with Tor routing and per-tab circuit
-  isolation, tracker blocking, PIN-locked history and camera-free screen sharing. Pre-alpha,
-  with an Android build in progress. (Electron, Node.js, Tor)
-  Code: https://github.com/PrinceEkine/Dago
-- OneRyder INMOTION: Catalogue and order site for INMOTION electric unicycles imported to
-  Nigeria and Ghana, with an admin page. (JavaScript, Supabase, GSAP)
-  Live: https://oneryder-inmotion.vercel.app
-- Stockbit-Pro: Inventory management and POS system for Nigerian businesses with real-time
-  stock and sales tracking, staff management, stocktakes, suppliers and AI retail insights.
-  (React, TypeScript, Supabase, Tailwind CSS) - Live: https://stockbitpro.netlify.app
-- Zafon International: Corporate website for an industrial engineering, fabrication and
-  oilfield support company in Port Harcourt. (TypeScript, Vite, Tailwind CSS, Firebase)
-- Innovaro Global Services: Marketing site for an engineering studio with team profiles and
-  validated contact and booking forms. (Next.js, TypeScript, Tailwind CSS, Zod)
-- Vicoka: Website for a design, media and technology studio in Nigeria and Turkiye, with a
-  work showcase and meeting booking. (Next.js, TypeScript, Tailwind CSS, Resend)
-- BitNexus (in development): A premium Service Management Platform for professional home
-  care on-demand, featuring customer booking, technician management, and operational
-  dashboards. (TypeScript, React, PostgreSQL)
-- AutoBit Rescue (in development): A car maintenance and emergency breakdown service platform
-  featuring real-time service requests, an admin dispatch dashboard, and AI-powered
-  assistance. (TypeScript, HTML, SQL, API)
-Prince also has more projects on GitHub at https://github.com/PrinceEkine.
+FEATURED PROJECTS (in portfolio order):
+1. AgentGuard - UNDER DEVELOPMENT, not yet production-ready pending independent security
+   validation. An AI-agent security and monitoring platform designed to sit between
+   autonomous agents and their tools, with deterministic policy evaluation, session-level
+   sequence rules, human approval workflows, a hash-chained audit ledger and a security
+   console. Live: https://agentguard-dashboard-two.vercel.app
+2. HotelPro (HotelPro OS) - A hotel management and booking platform for West African hotels:
+   live room board, bookings and check-in/check-out, rooms and rates, staff, analytics,
+   forecasting and marketing tools, plus an offline Windows desktop app, LAN Lounge POS,
+   license/subscription management and Paystack payments. (Python, Flask, SQLAlchemy,
+   PostgreSQL, Bootstrap 5, Chart.js, Paystack, Resend)
+   Live: https://hotelpro-five.vercel.app/welcome
+3. StockBit Pro - An inventory management and point-of-sale platform for Nigerian retailers:
+   stock and sales, customers, suppliers, staff, purchase orders, returns, stocktakes,
+   reports, barcode scanning, printable shelf labels, AI-assisted insights, trials and
+   Paystack subscriptions. (React, TypeScript, Vite, Tailwind CSS, Supabase, Recharts)
+   Live: https://stockbitpro.netlify.app
+4. Disbux - A payments, rewards and giveaway platform for sending money to multiple recipients
+   through redeemable payment codes and claim links instead of collecting bank details one by
+   one, with web claim flow, admin portal and Android app. Payments processed through Monnify.
+   (React Native/Expo, Node.js, Express, Prisma, PostgreSQL, Redis, Socket.IO)
+   Live: https://disbux.com - Google Play: https://play.google.com/store/apps/details?id=com.disbux.app
+5. Ophixe - A private work hub for company staff: announcements, team chat, voice/video calls,
+   meetings, tasks and project boards, forms and approvals, events, media and wallet dues.
+   Available on Google Play. (React Native, Expo, Expo Router, TypeScript, Supabase, Agora)
+   Live: https://ophixe.com - Google Play: https://play.google.com/store/apps/details?id=com.ophixe.app
+6. Athan's Beauty Hub - A dental and beauty care website covering braces, whitening, scaling,
+   tooth gems and general dental care, with service pages, gallery, testimonials, FAQs,
+   contact options, a Three.js tooth scene and an appointment request form that saves locally,
+   creates a reference and prepares a WhatsApp handoff. (React, TypeScript, Vite, Tailwind CSS,
+   React Router, Three.js, Framer Motion)
+   Live: https://athansbeautyhub.vercel.app
+7. CrixNook Hotel - A hotel website and booking platform for Crix Nook Hotel in Abakaliki:
+   rooms and rates, availability checks, booking flow, gallery, events, blog, contact and
+   location, AI concierge chat, and a login-gated admin desk. (React, Vercel API routes,
+   Framer Motion, Lucide)
+   Live: https://crixnookhotel.vercel.app
+8. OneRyder InMotion - A product and order website for INMOTION electric unicycles in Nigeria
+   and Ghana: seven-wheel catalogue with comparisons and FAQs, a three-question Wheel Finder,
+   price and delivery estimator in USD/NGN/GHS, and an order form backed by a Supabase Edge
+   Function with WhatsApp/email fallback. (HTML, CSS, JavaScript, GSAP, Supabase, Resend)
+   Live: https://oneryder-inmotion.vercel.app
+
+Prince has more projects and open-source code on GitHub at https://github.com/PrinceEkine.
+
+Every featured project on the site links to its live product or official store listing. The
+portfolio screenshots are real captures of those live sites, not mockups.
 
 CONTACT:
 - Email: princedagogoekine@gmail.com
