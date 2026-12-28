@@ -189,17 +189,15 @@ textarea {
 }
 
 .brand-mark {
-    width: 38px;
-    height: 38px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 10px;
-    background: var(--text);
-    color: var(--bg);
-    font-size: 0.78rem;
-    font-weight: 800;
-    letter-spacing: -0.04em;
+    width: 40px;
+    height: 40px;
+    display: block;
+    border-radius: 11px;
+    object-fit: cover;
+    object-position: 50% 35%;
+    background: #eadcc6;
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
     flex-shrink: 0;
 }
 
@@ -396,6 +394,10 @@ textarea {
     position: relative;
     padding: clamp(78px, 9vw, 126px) clamp(20px, 4vw, 48px);
     border-top: 1px solid var(--line);
+    /* Translucent so the fixed 3D scene stays faintly visible behind content
+       while text and product cards remain fully legible. Falls back to the
+       body background when the scene is not loaded. */
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
 }
 
 .section > * {
@@ -1262,9 +1264,84 @@ textarea {
 
 .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    gap: clamp(36px, 5.5vw, 76px);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-areas:
+        "portrait copy"
+        "portrait services";
+    gap: clamp(26px, 3vw, 38px) clamp(32px, 5vw, 72px);
     align-items: start;
+}
+
+.about-portrait {
+    grid-area: portrait;
+    margin: 0;
+}
+
+.about-portrait-frame {
+    position: relative;
+    aspect-ratio: 4 / 4.45;
+    overflow: hidden;
+    border-radius: var(--radius);
+    border: 1px solid var(--line-strong);
+    background: #101113;
+    box-shadow: var(--shadow-lg);
+}
+
+.about-portrait-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent 58%, rgba(7, 8, 8, 0.55) 100%);
+}
+
+.about-portrait-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    transition: transform 0.8s var(--ease);
+}
+
+.about-portrait:hover .about-portrait-frame img {
+    transform: scale(1.025);
+}
+
+.about-portrait figcaption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.about-portrait figcaption strong {
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+}
+
+.about-portrait figcaption span {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    text-align: right;
+}
+
+.about-copy {
+    grid-area: copy;
+}
+
+.about-services {
+    grid-area: services;
+}
+
+.about-copy p + p {
+    margin-top: 14px;
 }
 
 .about-lead {
@@ -1662,6 +1739,7 @@ textarea {
     z-index: 1;
     padding: 30px clamp(20px, 4vw, 48px);
     border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
 }
 
 .footer-inner {
@@ -1689,7 +1767,7 @@ textarea {
 .footer-brand .brand-mark {
     width: 34px;
     height: 34px;
-    font-size: 0.72rem;
+    border-radius: 9px;
 }
 
 .footer-brand div {
@@ -2092,7 +2170,6 @@ textarea {
         order: 0;
     }
 
-    .about-grid,
     .contact-grid {
         grid-template-columns: 1fr;
         gap: 42px;
@@ -2117,6 +2194,19 @@ textarea {
         display: block;
         position: static;
         width: 0;
+    }
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "portrait"
+            "copy"
+            "services";
+        gap: 34px;
+    }
+
+    .about-portrait {
+        max-width: 420px;
     }
 
     .hamburger {
@@ -2385,9 +2475,9 @@ textarea {
     }
 
     .brand-mark {
-        width: 34px;
-        height: 34px;
-        font-size: 0.7rem;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
     }
 
     .theme-btn,

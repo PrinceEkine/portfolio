@@ -8,6 +8,14 @@ contact form, both served via Netlify Functions.
 - Static HTML/CSS/JS (no build step for the frontend) with an editorial,
   product-led design system (Manrope, Instrument Serif, JetBrains Mono),
   light/dark theme toggle and real project screenshots in `images/projects/`
+- Portrait in the About section (`images/profile.jpg`) and the Prince logo
+  mark in the navigation and footer (`images/prince-logo.webp`), both
+  optimised from the original source artwork
+- Progressive 3D background (`js/scene3d.js`): a Three.js character-at-desk
+  scene using the local models in `images/avatar/` and vendored Three.js in
+  `js/vendor/three/`. It fades in behind the page on desktop only, is skipped
+  on mobile, reduced-motion, Save-Data and slow connections, and fails
+  silently to the normal page background
 - Netlify Functions (Node, `netlify/functions/`) for anything that needs a
   secret API key
 - [Qwen Plus](https://www.alibabacloud.com/help/en/model-studio/) (DashScope
@@ -79,7 +87,11 @@ To enable it:
   screenshots, varied full-width and paired project layouts, category
   filters, and clear status badges (AgentGuard is marked **Under
   Development**). It is responsive across desktop, laptop, tablet and mobile,
-  with a light/dark theme toggle and reduced-motion support.
+  with a light/dark theme toggle, reduced-motion support, the Prince logo
+  mark and a portrait in the About section. On desktop a dimmed 3D scene
+  (character at a desk) sits behind the hero and content as an ambient
+  background, with a scrim and translucent section surfaces keeping copy and
+  product shots dominant.
 - **Curated project gallery**: eight featured projects in a manual order, each
   with a real screenshot of its deployed site stored in `images/projects/`,
   verified stack tags, and links to the live product (Google Play links only

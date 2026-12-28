@@ -1,145 +1,135 @@
-const canvas = document.getElementById("scene3d-canvas");
-const overlay = document.getElementById("avatar-overlay");
-const caption = document.getElementById("avatar-caption");
+// Persistent Three.js background: a rigged character typing at a desk.
+// This is a progressive enhancement behind the page content:
+// - desktop only (hidden <= 900px where layout/content matter more)
+// - skipped for reduced motion, Save-Data and slow connections
+// - starts after page load during idle time, renders at ~33fps, pauses when hidden
+// - fails silently (the canvas stays hidden) if WebGL or assets are unavailable.
+
 const sceneWrap = document.getElementById("scene3d-wrap");
+const sceneCanvas = document.getElementById("scene3d-canvas");
 
-const captions = {
-    about: "Full-stack dev & problem solver",
-    experience: "2+ years building real products",
-    skills: "Java, Python, JS, React & more",
-    projects: "Check out what I've built",
-    contact: "Let's build something together",
-};
+function shouldLoadScene() {
+    if (!sceneWrap || !sceneCanvas) return false;
+    if (!window.matchMedia("(min-width: 901px)").matches) return false;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
 
-let currentSectionId = "hero";
-
-function setCaption(text) {
-    if (!caption) return;
-    if (!text) {
-        caption.classList.remove("show");
-        return;
+    const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    if (connection) {
+        if (connection.saveData) return false;
+        if (/^(slow-2g|2g|3g)$/.test(connection.effectiveType || "")) return false;
     }
-    caption.textContent = text;
-    caption.classList.add("show");
+    return true;
 }
 
-// Section-detection and the hero dim/caption UI are cheap DOM work, so they
-// run on every device. The heavy Three.js scene (20MB of model assets, a
-// couple hundred thousand triangles) is gated to non-mobile below --
-// downloading that much on a phone, on cellular data, isn't worth it, and
-// mobile GPUs render it far worse anyway.
-if ("IntersectionObserver" in window) {
-    const heroSection = document.getElementById("hero");
-    if (heroSection && overlay) {
-        new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    overlay.classList.toggle("dimmed", !entry.isIntersecting);
-                });
-            },
-            { threshold: 0.35 }
-        ).observe(heroSection);
+if (shouldLoadScene()) {
+    let started = false;
+
+    const start = () => {
+        if (started) return;
+        started = true;
+        initSceneBackground().catch((error) => {
+            if (sceneWrap) sceneWrap.classList.add("scene3d-failed");
+            console.warn("3D background unavailable:", error);
+        });
+    };
+
+    const schedule =
+        typeof window.requestIdleCallback === "function"
+            ? (fn) => window.requestIdleCallback(fn, { timeout: 1800 })
+            : (fn) => setTimeout(fn, 900);
+
+    if (document.readyState === "complete") {
+        schedule(start);
+    } else {
+        window.addEventListener("load", () => schedule(start), { once: true });
     }
-
-    const sectionObserver = new IntersectionObserver(
-        (entries) => {
-            entries.forEach((entry) => {
-                if (!entry.isIntersecting) return;
-                currentSectionId = entry.target.id;
-                setCaption(currentSectionId === "hero" ? null : captions[currentSectionId]);
-            });
-        },
-        { threshold: 0.5 }
-    );
-    document.querySelectorAll("section[id]").forEach((s) => sectionObserver.observe(s));
 }
 
-const IS_MOBILE = window.innerWidth <= 768;
+async function initSceneBackground() {
+    const [THREE, { OBJLoader }, { FBXLoader }] = await Promise.all([
+        import("three"),
+        import("three/addons/loaders/OBJLoader.js"),
+        import("three/addons/loaders/FBXLoader.js")
+    ]);
 
-if (IS_MOBILE && sceneWrap) {
-    sceneWrap.classList.add("scene3d-static-fallback");
-}
-
-if (canvas && !IS_MOBILE) {
-    loadScene();
-}
-
-async function loadScene() {
-    const THREE = await import("three");
-    const { OBJLoader } = await import("three/addons/loaders/OBJLoader.js");
-    const { FBXLoader } = await import("three/addons/loaders/FBXLoader.js");
-
-    // Same purple/gold brand palette used everywhere else on the site
-    // (--purple / --gold in css/style.css), not the muted favicon tones --
-    // those read as flat gray and nearly disappeared against the dark overlay.
     const PALETTE = {
-        purple: 0xa855f7,
-        gold: 0xfacc15,
-        purpleDark: 0x2e1065,
-        charcoal: 0x1a1a1f,
+        ember: 0xff5a36,
+        amber: 0xffb35c,
+        gold: 0xffd193,
+        emberDark: 0x8f2711,
+        charcoal: 0x1a1b1e,
+        deskTop: 0x6b2a1c,
+        deskBottom: 0x121316
     };
 
-    // Scene background/fog/lighting swap between a dark moody scene and a
-    // bright one depending on the site's light/dark theme, not just a CSS
-    // overlay tint over an always-dark scene.
-    const THEME = {
-        dark: { bg: 0x0d0d0f, fogNear: 6, fogFar: 14, ambient: 0x2e1065, ambientIntensity: 1.4 },
-        light: { bg: 0xf3eefc, fogNear: 7, fogFar: 16, ambient: 0xd9c7f5, ambientIntensity: 2.2 },
+    const THEMES = {
+        dark: {
+            bg: 0x0b0c0d,
+            fogNear: 8.5,
+            fogFar: 17,
+            ambient: 0x5a2a1a,
+            ambientIntensity: 1.8,
+            key: 2.9,
+            rim: 2.6,
+            fill: 1.2,
+            exposure: 1.05
+        },
+        light: {
+            bg: 0xf3f0e9,
+            fogNear: 8.5,
+            fogFar: 17,
+            ambient: 0xffe3d1,
+            ambientIntensity: 2.7,
+            key: 2.5,
+            rim: 1.5,
+            fill: 0.8,
+            exposure: 1.0
+        }
     };
+
+    const isLight = () => document.body.classList.contains("light");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(THEME.dark.bg);
-    scene.fog = new THREE.Fog(THEME.dark.bg, THEME.dark.fogNear, THEME.dark.fogFar);
+    const initialTheme = isLight() ? THEMES.light : THEMES.dark;
+    scene.background = new THREE.Color(initialTheme.bg);
+    scene.fog = new THREE.Fog(initialTheme.bg, initialTheme.fogNear, initialTheme.fogFar);
 
-    const camera = new THREE.PerspectiveCamera(
-        40,
-        window.innerWidth / window.innerHeight,
-        0.1,
-        100
-    );
+    const camera = new THREE.PerspectiveCamera(40, window.innerWidth / window.innerHeight, 0.1, 100);
 
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    renderer.setSize(window.innerWidth, window.innerHeight);
+    let renderer;
+    try {
+        renderer = new THREE.WebGLRenderer({
+            canvas: sceneCanvas,
+            antialias: true,
+            alpha: false,
+            powerPreference: "high-performance"
+        });
+    } catch (error) {
+        throw new Error("WebGL is not available");
+    }
+
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setSize(window.innerWidth, window.innerHeight, false);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = initialTheme.exposure;
 
-    // Lights: bright gold key on the camera-facing (-Z) side where the
-    // character is actually visible from, purple rim from behind (+Z) for
-    // an edge glow, soft purple fill near the desk.
-    const ambientLight = new THREE.AmbientLight(THEME.dark.ambient, THEME.dark.ambientIntensity);
+    const ambientLight = new THREE.AmbientLight(initialTheme.ambient, initialTheme.ambientIntensity);
     scene.add(ambientLight);
 
-    const keyLight = new THREE.DirectionalLight(PALETTE.gold, 3.2);
+    const keyLight = new THREE.DirectionalLight(PALETTE.gold, initialTheme.key);
     keyLight.position.set(-2, 3.2, -2.8);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(PALETTE.purple, 2.2);
+    const rimLight = new THREE.DirectionalLight(PALETTE.ember, initialTheme.rim);
     rimLight.position.set(2, 2.2, 2.5);
     scene.add(rimLight);
 
-    const fillLight = new THREE.PointLight(PALETTE.purple, 1.4, 10);
+    const fillLight = new THREE.PointLight(PALETTE.amber, initialTheme.fill, 10);
     fillLight.position.set(-0.5, 1.3, -1.6);
     scene.add(fillLight);
 
-    // Smoothly cross-fades the scene background/fog/ambient toward
-    // whichever theme is active, driven by the render loop below.
-    let themeTarget = THEME.dark;
-    const currentBg = new THREE.Color(THEME.dark.bg);
-    const currentAmbient = new THREE.Color(THEME.dark.ambient);
-
-    function applyTheme(isLight) {
-        themeTarget = isLight ? THEME.light : THEME.dark;
-    }
-    applyTheme(document.body.classList.contains("light"));
-    new MutationObserver(() => {
-        applyTheme(document.body.classList.contains("light"));
-    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
-
-    // Untextured meshes get a vertical gradient tint in the site's actual
-    // purple/gold brand colors (matching skill bars, buttons, section
-    // titles), plus a matching emissive glow so the model stays clearly
-    // visible against the background in either theme instead of relying
-    // purely on reflected light.
     function applyGradientMaterial(object, topColor, bottomColor, emissiveIntensity) {
         object.traverse((child) => {
             if (!child.isMesh) return;
@@ -147,98 +137,164 @@ async function loadScene() {
             geom.computeBoundingBox();
             const { min, max } = geom.boundingBox;
             const range = Math.max(max.y - min.y, 1e-6);
-            const pos = geom.attributes.position;
-            const colors = new Float32Array(pos.count * 3);
-            const c1 = new THREE.Color(bottomColor);
-            const c2 = new THREE.Color(topColor);
-            const tmp = new THREE.Color();
-            for (let i = 0; i < pos.count; i++) {
-                const t = (pos.getY(i) - min.y) / range;
-                tmp.copy(c1).lerp(c2, t);
-                colors[i * 3] = tmp.r;
-                colors[i * 3 + 1] = tmp.g;
-                colors[i * 3 + 2] = tmp.b;
+            const position = geom.attributes.position;
+            const colors = new Float32Array(position.count * 3);
+            const top = new THREE.Color(topColor);
+            const bottom = new THREE.Color(bottomColor);
+            const temp = new THREE.Color();
+            for (let i = 0; i < position.count; i++) {
+                const t = (position.getY(i) - min.y) / range;
+                temp.copy(bottom).lerp(top, t);
+                colors[i * 3] = temp.r;
+                colors[i * 3 + 1] = temp.g;
+                colors[i * 3 + 2] = temp.b;
             }
             geom.setAttribute("color", new THREE.BufferAttribute(colors, 3));
             child.material = new THREE.MeshStandardMaterial({
                 vertexColors: true,
-                metalness: 0.35,
-                roughness: 0.5,
+                metalness: 0.32,
+                roughness: 0.52,
                 emissive: new THREE.Color(bottomColor).lerp(new THREE.Color(topColor), 0.5),
-                emissiveIntensity,
+                emissiveIntensity
             });
             child.castShadow = false;
             child.receiveShadow = false;
         });
     }
 
-    let mixer = null;
-    const clock = new THREE.Clock();
-
     const objLoader = new OBJLoader();
-    objLoader.load("images/avatar/desk-chair.obj", (desk) => {
-        applyGradientMaterial(desk, PALETTE.purple, PALETTE.purpleDark, 0.3);
-        desk.position.set(0, 0, 0);
-        scene.add(desk);
-    });
-
     const fbxLoader = new FBXLoader();
-    fbxLoader.load("images/avatar/typing.fbx", (character) => {
-        applyGradientMaterial(character, PALETTE.gold, PALETTE.purple, 0.55);
-        // Seated in the chair, facing the desk/laptop (+Z side).
-        character.position.set(0, 0, 0.55);
-        character.rotation.y = Math.PI;
-        scene.add(character);
 
-        if (character.animations.length) {
-            mixer = new THREE.AnimationMixer(character);
-            mixer.clipAction(character.animations[0]).play();
-        }
-    });
+    const loadOBJ = (url) =>
+        new Promise((resolve, reject) => {
+            objLoader.load(url, resolve, undefined, reject);
+        });
+    const loadFBX = (url) =>
+        new Promise((resolve, reject) => {
+            fbxLoader.load(url, resolve, undefined, reject);
+        });
 
-    // Per-section camera framing, mirroring the old video background's
-    // behavior but with a real moving 3D camera. All angles stay on the
-    // -Z/-X side, the only side the seated character is actually visible
-    // from (the tall chair back hides them otherwise).
+    const [desk, character] = await Promise.all([
+        loadOBJ("images/avatar/desk-chair.obj"),
+        loadFBX("images/avatar/typing.fbx")
+    ]);
+
+    applyGradientMaterial(desk, PALETTE.deskTop, PALETTE.deskBottom, 0.22);
+    desk.position.set(0, 0, 0);
+    scene.add(desk);
+
+    applyGradientMaterial(character, PALETTE.gold, PALETTE.emberDark, 0.5);
+    character.position.set(0, 0, 0.55);
+    character.rotation.y = Math.PI;
+    scene.add(character);
+
+    let mixer = null;
+    if (character.animations && character.animations.length) {
+        mixer = new THREE.AnimationMixer(character);
+        mixer.clipAction(character.animations[0]).play();
+    }
+
+    // Camera framings per section (kept on the visible side of the model).
     const angles = {
-        hero: { pos: [-1.3, 1.6, -1.8], look: [0, 1.15, 0.4] },
-        about: { pos: [-0.7, 1.55, -1.0], look: [0, 1.3, 0.3] },
-        experience: { pos: [-2.0, 1.4, -0.8], look: [0.2, 1.1, 0.4] },
-        skills: { pos: [-0.9, 1.2, -1.3], look: [0.1, 0.95, 0.35] },
-        projects: { pos: [-2.2, 2.0, -2.6], look: [0, 1.15, 0.3] },
-        contact: { pos: [-1.6, 1.7, -2.2], look: [0, 1.15, 0.35] },
+        hero: { pos: [-1.25, 1.62, -1.95], look: [0.1, 1.18, 0.4] },
+        projects: { pos: [-2.15, 2.0, -2.7], look: [0.1, 1.18, 0.3] },
+        about: { pos: [-0.7, 1.55, -1.15], look: [0.05, 1.3, 0.3] },
+        experience: { pos: [-1.95, 1.45, -0.9], look: [0.2, 1.1, 0.4] },
+        skills: { pos: [-0.95, 1.25, -1.4], look: [0.1, 0.98, 0.35] },
+        contact: { pos: [-1.55, 1.7, -2.25], look: [0.05, 1.18, 0.35] }
     };
+
+    let currentSectionId = "hero";
+    if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) currentSectionId = entry.target.id;
+                });
+            },
+            { rootMargin: "-45% 0px -45% 0px", threshold: 0 }
+        );
+        document.querySelectorAll("main section[id]").forEach((section) => sectionObserver.observe(section));
+    }
 
     const currentPos = new THREE.Vector3(...angles.hero.pos);
     const currentLook = new THREE.Vector3(...angles.hero.look);
+    const targetPos = new THREE.Vector3(...angles.hero.pos);
+    const targetLook = new THREE.Vector3(...angles.hero.look);
 
-    function animate() {
+    // Dim the scene once the hero scrolls away so product shots and copy stay dominant.
+    const updateDim = () => {
+        if (!sceneWrap) return;
+        const threshold = Math.min(window.innerHeight * 0.42, 420);
+        sceneWrap.classList.toggle("scene-dimmed", window.scrollY > threshold);
+    };
+    window.addEventListener("scroll", updateDim, { passive: true });
+    updateDim();
+
+    let themeTarget = initialTheme;
+    const currentBg = new THREE.Color(initialTheme.bg);
+    const currentAmbient = new THREE.Color(initialTheme.ambient);
+
+    new MutationObserver(() => {
+        themeTarget = isLight() ? THEMES.light : THEMES.dark;
+    }).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+
+    const clock = new THREE.Clock();
+    let lastRender = 0;
+
+    function animate(now) {
         requestAnimationFrame(animate);
-        const delta = clock.getDelta();
+        if (document.hidden) return;
+        // ~33fps is plenty for an ambient background and saves battery/GPU.
+        if (now - lastRender < 30) return;
+        const delta = Math.min(clock.getDelta(), 0.1);
+        lastRender = now;
+
         if (mixer) mixer.update(delta);
 
-        const target = angles[currentSectionId] || angles.hero;
-        currentPos.lerp(new THREE.Vector3(...target.pos), 0.03);
-        currentLook.lerp(new THREE.Vector3(...target.look), 0.03);
-        camera.position.copy(currentPos);
+        const angle = angles[currentSectionId] || angles.hero;
+        targetPos.set(...angle.pos);
+        targetLook.set(...angle.look);
+        currentPos.lerp(targetPos, 0.035);
+        currentLook.lerp(targetLook, 0.035);
+
+        const moveX = currentPos.x - targetPos.x;
+        const moveZ = currentPos.z - targetPos.z;
+        const drift = reducedMotion ? 0 : Math.sin(now * 0.00016) * 0.05;
+        camera.position.set(currentPos.x + drift, currentPos.y + Math.sin(now * 0.00021) * 0.025, currentPos.z);
         camera.lookAt(currentLook);
 
-        currentBg.lerp(new THREE.Color(themeTarget.bg), 0.04);
-        currentAmbient.lerp(new THREE.Color(themeTarget.ambient), 0.04);
+        currentBg.lerp(new THREE.Color(themeTarget.bg), 0.05);
+        currentAmbient.lerp(new THREE.Color(themeTarget.ambient), 0.05);
         scene.background.copy(currentBg);
         scene.fog.color.copy(currentBg);
-        scene.fog.near += (themeTarget.fogNear - scene.fog.near) * 0.04;
-        scene.fog.far += (themeTarget.fogFar - scene.fog.far) * 0.04;
+        scene.fog.near += (themeTarget.fogNear - scene.fog.near) * 0.05;
+        scene.fog.far += (themeTarget.fogFar - scene.fog.far) * 0.05;
         ambientLight.color.copy(currentAmbient);
-        ambientLight.intensity += (themeTarget.ambientIntensity - ambientLight.intensity) * 0.04;
+        ambientLight.intensity += (themeTarget.ambientIntensity - ambientLight.intensity) * 0.05;
+        keyLight.intensity += (themeTarget.key - keyLight.intensity) * 0.05;
+        rimLight.intensity += (themeTarget.rim - rimLight.intensity) * 0.05;
+        fillLight.intensity += (themeTarget.fill - fillLight.intensity) * 0.05;
+        renderer.toneMappingExposure += (themeTarget.exposure - renderer.toneMappingExposure) * 0.05;
 
         renderer.render(scene, camera);
-    }
-    animate();
 
-    window.addEventListener("resize", () => {
+        if (!sceneWrap.classList.contains("is-ready")) {
+            sceneWrap.classList.add("is-ready");
+        }
+    }
+
+    const onResize = () => {
         camera.aspect = window.innerWidth / window.innerHeight;
         camera.updateProjectionMatrix();
-        renderer.setSize(window.innerWidth, window.innerHeight);
-    });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+        renderer.setSize(window.innerWidth, window.innerHeight, false);
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
+    // Initial render before revealing the canvas avoids a blank frame flash.
+    camera.position.copy(currentPos);
+    camera.lookAt(currentLook);
+    renderer.render(scene, camera);
+    requestAnimationFrame(animate);
 }

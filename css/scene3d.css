@@ -1,19 +1,34 @@
-/* ------------------------------
-   PERSISTENT 3D SCENE
-   A real Three.js scene (rigged, animated character at a desk) as a
-   full-bleed fixed background for the entire page. Each section applies a
-   different camera framing + caption as you scroll, same pattern as the
-   video background it replaced.
---------------------------------*/
+/* --------------------------------------------------------------------------
+   Persistent 3D background (progressive enhancement)
+   A Three.js character at a desk sits behind the page as an ambient layer.
+   It only loads on desktop (see js/scene3d.js) and fades in once the first
+   frame is rendered. Sections and cards remain opaque enough to keep copy
+   and product screenshots dominant.
+   -------------------------------------------------------------------------- */
+
 .scene3d-wrap {
+    --scene-ink: 11, 12, 13;
     position: fixed;
-    top: 0;
-    left: 0;
+    inset: 0;
     width: 100vw;
     height: 100vh;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
+    opacity: 0;
+    transition: opacity 1.2s ease;
+}
+
+body.light .scene3d-wrap {
+    --scene-ink: 243, 240, 233;
+}
+
+.scene3d-wrap.is-ready {
+    opacity: 1;
+}
+
+.scene3d-wrap.scene3d-failed {
+    display: none;
 }
 
 #scene3d-canvas {
@@ -22,80 +37,38 @@
     display: block;
 }
 
-/* Mobile skips the Three.js scene entirely (20MB of model assets isn't
-   worth downloading on a phone/cellular connection, and the GPUs render it
-   worse anyway) and falls back to this CSS-only gradient instead. */
-.scene3d-wrap.scene3d-static-fallback {
-    background: radial-gradient(ellipse at 50% 30%, rgba(168, 85, 247, 0.3) 0%, rgba(13, 13, 15, 1) 70%);
-}
-
-body.light .scene3d-wrap.scene3d-static-fallback {
-    background: radial-gradient(ellipse at 50% 30%, rgba(168, 85, 247, 0.22) 0%, rgba(243, 238, 252, 1) 70%);
-}
-
-/* A single gradient layer, not two stacked ones -- two overlapping
-   semi-transparent layers compound multiplicatively (e.g. 0.6 + 0.85
-   nearly opaque black), which is why the model was nearly invisible
-   outside the hero. One layer keeps the actual darkening amount visible
-   and predictable in these numbers. */
-.avatar-overlay {
+/* Calms the bright desk/character in the hero and keeps the left-hand copy
+   column on a dark (or paper) field. Below the hero the translucent section
+   backgrounds take over, leaving only a faint hint of the scene. */
+.scene3d-scrim {
     position: absolute;
     inset: 0;
-    background: radial-gradient(ellipse at center, rgba(13, 13, 15, 0.12) 0%, rgba(13, 13, 15, 0.48) 100%);
-    transition: background 0.9s ease;
+    background:
+        linear-gradient(
+            90deg,
+            rgba(var(--scene-ink), 0.94) 0%,
+            rgba(var(--scene-ink), 0.86) 30%,
+            rgba(var(--scene-ink), 0.44) 50%,
+            rgba(var(--scene-ink), 0.16) 72%,
+            rgba(var(--scene-ink), 0.5) 100%
+        ),
+        linear-gradient(
+            180deg,
+            rgba(var(--scene-ink), 0.52) 0%,
+            rgba(var(--scene-ink), 0.06) 28%,
+            rgba(var(--scene-ink), 0.14) 62%,
+            rgba(var(--scene-ink), 0.74) 100%
+        );
 }
 
-/* Light mode's 3D scene background is itself bright now (not just a
-   dark scene with a lighter tint), and body text stays light-colored in
-   both themes -- so this needs to darken enough to keep light text
-   legible, with a warm purple tint instead of pure black. */
-body.light .avatar-overlay {
-    background: radial-gradient(ellipse at center, rgba(25, 12, 50, 0.18) 0%, rgba(20, 10, 40, 0.55) 100%);
+@media (max-width: 900px) {
+    .scene3d-wrap {
+        display: none;
+    }
 }
 
-.avatar-overlay.dimmed {
-    background: radial-gradient(ellipse at center, rgba(13, 13, 15, 0.3) 0%, rgba(13, 13, 15, 0.65) 100%);
-}
-
-body.light .avatar-overlay.dimmed {
-    background: radial-gradient(ellipse at center, rgba(25, 12, 50, 0.38) 0%, rgba(20, 10, 40, 0.7) 100%);
-}
-
-.avatar-caption {
-    position: fixed;
-    top: 90px;
-    right: 20px;
-    z-index: 2;
-    text-align: center;
-    background: rgba(13, 13, 15, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--gold);
-    opacity: 0;
-    transform: translateY(-8px);
-    pointer-events: none;
-    transition: opacity 0.4s ease, transform 0.4s ease;
-}
-
-body.light .avatar-caption {
-    background: rgba(255, 255, 255, 0.92);
-    border-color: rgba(0, 0, 0, 0.1);
-}
-
-.avatar-caption.show {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-@media (max-width: 768px) {
-    .avatar-caption {
-        top: 78px;
-        right: 12px;
-        font-size: 12px;
-        padding: 6px 12px;
+@media (prefers-reduced-motion: reduce) {
+    .scene3d-wrap {
+        display: none;
     }
 }

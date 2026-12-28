@@ -14,7 +14,7 @@ mobile apps, backend systems and AI-powered tools end to end, from the data mode
 the interface. He works with TypeScript, JavaScript, React, Next.js, React Native/Expo,
 Node.js/Express, Firebase, Supabase, Python/Flask, Java and Rust, and ships to Vercel,
 Netlify and the Play Store. He enjoys solving real-world problems with clean, efficient code.
-He is available for freelance and full-time roles.
+He is available for freelance projects, collaborations and business opportunities.
 
 EXPERIENCE:
 - Full-Stack Developer (2024 - Present): Building web applications, mobile apps and
