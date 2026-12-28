@@ -2,8 +2,8 @@
    Persistent 3D background (progressive enhancement)
    A Three.js character at a desk sits behind the page as an ambient layer.
    It only loads on desktop (see js/scene3d.js) and fades in once the first
-   frame is rendered. Sections and cards remain opaque enough to keep copy
-   and product screenshots dominant.
+   frame is rendered. Sections use translucent backgrounds so the scene stays
+   visible behind content while text and product cards remain legible.
    -------------------------------------------------------------------------- */
 
 .scene3d-wrap {
@@ -37,12 +37,20 @@ body.light .scene3d-wrap {
     display: block;
 }
 
-/* Calms the bright desk/character in the hero and keeps the left-hand copy
-   column on a dark (or paper) field. Below the hero the translucent section
-   backgrounds take over, leaving only a faint hint of the scene. */
+/* Two scrim layers crossfade as the page scrolls:
+   - --hero keeps the left copy column dark while letting the character shine
+     through on the right of the hero.
+   - --content is a much lighter edge tint so the scene remains clearly visible
+     behind the translucent sections without hurting text contrast. */
 .scene3d-scrim {
     position: absolute;
     inset: 0;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.scene3d-scrim--hero {
+    opacity: 1;
     background:
         linear-gradient(
             90deg,
@@ -59,6 +67,24 @@ body.light .scene3d-wrap {
             rgba(var(--scene-ink), 0.14) 62%,
             rgba(var(--scene-ink), 0.74) 100%
         );
+}
+
+.scene3d-wrap.scene-below-hero .scene3d-scrim--hero {
+    opacity: 0;
+}
+
+.scene3d-scrim--content {
+    background: linear-gradient(
+        180deg,
+        rgba(var(--scene-ink), 0.24) 0%,
+        rgba(var(--scene-ink), 0.04) 18%,
+        rgba(var(--scene-ink), 0.04) 82%,
+        rgba(var(--scene-ink), 0.24) 100%
+    );
+}
+
+.scene3d-wrap.scene-below-hero .scene3d-scrim--content {
+    opacity: 1;
 }
 
 @media (max-width: 900px) {

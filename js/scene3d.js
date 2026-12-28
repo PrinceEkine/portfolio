@@ -222,11 +222,14 @@ async function initSceneBackground() {
     const targetPos = new THREE.Vector3(...angles.hero.pos);
     const targetLook = new THREE.Vector3(...angles.hero.look);
 
-    // Dim the scene once the hero scrolls away so product shots and copy stay dominant.
+    // Swap to the lighter content scrim once the hero scrolls away so the
+    // scene stays visible behind the sections below.
+    const heroSection = document.getElementById("hero");
     const updateDim = () => {
         if (!sceneWrap) return;
-        const threshold = Math.min(window.innerHeight * 0.42, 420);
-        sceneWrap.classList.toggle("scene-dimmed", window.scrollY > threshold);
+        const heroHeight = heroSection ? heroSection.offsetHeight : window.innerHeight;
+        const threshold = Math.min(Math.max(heroHeight * 0.5, window.innerHeight * 0.42), 520);
+        sceneWrap.classList.toggle("scene-below-hero", window.scrollY > threshold);
     };
     window.addEventListener("scroll", updateDim, { passive: true });
     updateDim();

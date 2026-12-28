@@ -394,10 +394,10 @@ textarea {
     position: relative;
     padding: clamp(78px, 9vw, 126px) clamp(20px, 4vw, 48px);
     border-top: 1px solid var(--line);
-    /* Translucent so the fixed 3D scene stays faintly visible behind content
-       while text and product cards remain fully legible. Falls back to the
-       body background when the scene is not loaded. */
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    /* Translucent so the fixed 3D scene stays visible behind content while
+       text and product cards remain legible. Falls back to the body background
+       when the scene is not loaded. */
+    background: color-mix(in srgb, var(--bg) 68%, transparent);
 }
 
 .section > * {
@@ -1742,7 +1742,7 @@ textarea {
     z-index: 1;
     padding: 30px clamp(20px, 4vw, 48px);
     border-top: 1px solid var(--line);
-    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    background: color-mix(in srgb, var(--bg) 68%, transparent);
 }
 
 .footer-inner {
