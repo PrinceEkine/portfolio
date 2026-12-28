@@ -1264,22 +1264,25 @@ textarea {
 
 .about-grid {
     display: grid;
-    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr);
     grid-template-areas:
         "portrait copy"
         "portrait services";
-    gap: clamp(26px, 3vw, 38px) clamp(32px, 5vw, 72px);
+    gap: clamp(24px, 3vw, 36px) clamp(32px, 4vw, 56px);
     align-items: start;
 }
 
 .about-portrait {
     grid-area: portrait;
+    width: 100%;
+    max-width: 340px;
     margin: 0;
+    align-self: start;
 }
 
 .about-portrait-frame {
     position: relative;
-    aspect-ratio: 4 / 4.45;
+    aspect-ratio: 1 / 1;
     overflow: hidden;
     border-radius: var(--radius);
     border: 1px solid var(--line-strong);
@@ -1299,7 +1302,7 @@ textarea {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 22%;
+    object-position: 50% 20%;
     transition: transform 0.8s var(--ease);
 }
 
@@ -2206,7 +2209,7 @@ textarea {
     }
 
     .about-portrait {
-        max-width: 420px;
+        max-width: 320px;
     }
 
     .hamburger {
@@ -2478,6 +2481,10 @@ textarea {
         width: 36px;
         height: 36px;
         border-radius: 10px;
+    }
+
+    .about-portrait {
+        max-width: 280px;
     }
 
     .theme-btn,
